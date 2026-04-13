@@ -1,0 +1,96 @@
+.privacy-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  position: relative;
+  z-index: 1;
+  padding: 28rpx;
+}
+
+.privacy-card-clickable {
+  overflow: hidden;
+}
+
+.privacy-card-hover {
+  transform: scale(0.99);
+  opacity: 0.94;
+}
+
+.privacy-card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.privacy-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.privacy-card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.privacy-card-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #1f5f52 0%, #2f7e6e 100%);
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  flex-shrink: 0;
+}
+
+.privacy-card-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2d2a26;
+}
+
+.privacy-card-desc {
+  margin-top: 8rpx;
+  line-height: 1.6;
+  color: #857a69;
+  font-size: 26rpx;
+}
+
+.privacy-card-badge {
+  flex-shrink: 0;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #efe7d6;
+  color: #5e5546;
+  font-size: 22rpx;
+}
+
+.logout-action-wrap {
+  margin-top: 8rpx;
+}
+
+.logout-fake-btn {
+  width: 100%;
+  min-height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  background: #efe4d2;
+  color: #4f483d;
+  border: 1rpx solid #e7d8c1;
+  box-sizing: border-box;
+  font-size: 30rpx;
+}
+
+.logout-fake-btn-hover {
+  transform: scale(0.99);
+  opacity: 0.94;
+}

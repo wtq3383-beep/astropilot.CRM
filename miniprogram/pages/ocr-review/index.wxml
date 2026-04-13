@@ -1,0 +1,61 @@
+<view class="page">
+  <view class="card empty" wx:if="{{!baseInfo}}">OCR 结果加载中...</view>
+  <block wx:else>
+  <view class="hero-card">
+    <view class="hero-title">OCR 校对</view>
+    <view class="muted hero-desc">请确认识别出的基础信息和指标结果，确认后再进入正式分析。</view>
+    <view class="ocr-check-tip">
+      <text class="tag risk-low">可编辑</text>
+      <text class="tag">共 {{indicators.length}} 项指标</text>
+    </view>
+  </view>
+
+  <view class="section-title page-block-margin">基础信息</view>
+  <view class="card ocr-form-card">
+    <view class="form-row">
+      <view class="form-label">所属档案对象</view>
+      <input class="form-input" value="{{baseInfo.profileName}}" data-field="profileName" bindinput="onBaseInput" />
+    </view>
+
+    <view class="form-grid">
+      <view class="form-row">
+        <view class="form-label">体检日期</view>
+        <input class="form-input" value="{{baseInfo.checkDate}}" data-field="checkDate" bindinput="onBaseInput" />
+      </view>
+
+      <view class="form-row">
+        <view class="form-label">体检机构</view>
+        <input class="form-input" value="{{baseInfo.hospital}}" data-field="hospital" bindinput="onBaseInput" />
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title page-block-margin">识别指标</view>
+  <view class="list-gap">
+    <view class="card ocr-indicator-card" wx:for="{{indicators}}" wx:key="id">
+      <view class="row">
+        <view class="card-title">{{item.name}}</view>
+        <view class="tag">{{item.confidence}}</view>
+      </view>
+      <view class="form-grid ocr-indicator-grid">
+        <view class="form-row">
+          <view class="form-label">数值</view>
+          <input class="form-input" value="{{item.value}}" data-index="{{index}}" data-field="value" bindinput="onIndicatorInput" />
+        </view>
+
+        <view class="form-row">
+          <view class="form-label">单位</view>
+          <input class="form-input" value="{{item.unit}}" data-index="{{index}}" data-field="unit" bindinput="onIndicatorInput" />
+        </view>
+      </view>
+
+      <view class="form-row">
+        <view class="form-label">参考范围</view>
+        <input class="form-input" value="{{item.range}}" data-index="{{index}}" data-field="range" bindinput="onIndicatorInput" />
+      </view>
+    </view>
+  </view>
+
+  <button class="btn-primary ocr-submit-btn page-block-margin" bindtap="confirmSave" loading="{{saving}}">确认并保存</button>
+  </block>
+</view>

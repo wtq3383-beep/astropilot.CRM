@@ -1,0 +1,118 @@
+.profile-nav-hover {
+  transform: scale(0.99);
+  opacity: 0.94;
+}
+
+.profile-hero-nav {
+  display: block;
+  text-decoration: none;
+  background: radial-gradient(circle at top right, #e9deca 0, #fffdf8 46%, #f4ecde 100%);
+}
+
+.profile-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20rpx;
+}
+
+.profile-hero-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-hero-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #1f5f52 0%, #2f7e6e 100%);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 14rpx 24rpx rgba(31, 95, 82, 0.16);
+}
+
+.profile-hero-footer {
+  margin-top: 24rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.profile-hero-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2d2a26;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  position: relative;
+  z-index: 1;
+  padding: 28rpx;
+  text-decoration: none;
+  background: linear-gradient(180deg, #fffdf8 0%, #f5eee1 100%);
+  box-shadow: 0 16rpx 32rpx rgba(74, 55, 29, 0.08);
+}
+
+.profile-card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.profile-card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.profile-card-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #1f5f52 0%, #2f7e6e 100%);
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.profile-card-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2d2a26;
+}
+
+.profile-card-desc {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: #857a69;
+}
+
+.profile-card-badge {
+  flex-shrink: 0;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #ece3d3;
+  color: #5e5546;
+  font-size: 22rpx;
+}

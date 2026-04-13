@@ -1,0 +1,89 @@
+<view class="page">
+  <view class="card empty" wx:if="{{loading}}">加载中...</view>
+  <view class="card empty" wx:elif="{{error}}">{{error}}</view>
+  <block wx:else>
+  <view class="hero-card">
+    <view class="hero-title">家庭健康档案</view>
+    <view class="muted hero-desc">统一管理本人和家人的体检报告、趋势分析与复查提醒。</view>
+  </view>
+
+  <view class="section-title page-block-margin">档案对象</view>
+  <view class="card family-add-entry card-pressable" bindtap="startCreate" hover-class="pressable-hover" hover-stay-time="80">
+    <view>
+      <view class="card-title">添加家庭成员</view>
+      <view class="muted card-subtitle">新增父母、配偶、子女等档案对象，独立管理报告与提醒。</view>
+    </view>
+    <view class="arrow-text">></view>
+  </view>
+  <view class="list-gap">
+    <view class="card family-member-card card-pressable" wx:for="{{profiles}}" wx:key="id" hover-class="pressable-hover" hover-stay-time="80">
+      <view class="member-top">
+        <view class="member-main">
+          <view class="card-title">{{item.displayName}}</view>
+          <view class="muted card-subtitle">{{item.metaText}}</view>
+          <view class="muted card-subtitle">最近体检 {{item.latestCheckDate}} · 共 {{item.reportCount}} 份报告</view>
+        </view>
+        <view class="member-status {{item.id === activeProfileId ? 'member-status-active' : ''}}">
+          {{item.id === activeProfileId ? '当前查看中' : '可切换查看'}}
+        </view>
+      </view>
+      <view class="member-action-row">
+        <button
+          size="mini"
+          class="{{item.id === activeProfileId ? 'btn-primary member-action-btn' : 'btn-secondary member-action-btn'}}"
+          data-id="{{item.id}}"
+          bindtap="switchProfile"
+        >
+          {{item.id === activeProfileId ? '正在查看' : '切换查看'}}
+        </button>
+        <button size="mini" class="btn-secondary member-action-btn" data-id="{{item.id}}" bindtap="startEdit">编辑成员</button>
+        <button
+          wx:if="{{item.relation !== '本人'}}"
+          size="mini"
+          class="btn-danger member-action-btn"
+          data-id="{{item.id}}"
+          data-name="{{item.displayName}}"
+          bindtap="removeProfile"
+        >
+          删除成员
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view class="add-member-panel">
+    <view class="section-title">{{formMode === 'edit' ? '编辑成员' : '新增成员'}}</view>
+    <view class="card add-member-card">
+      <view class="muted add-member-desc">新增家庭成员后，可独立上传报告、查看趋势与接收提醒。</view>
+      <view class="form-row">
+        <view class="form-label">姓名</view>
+        <input class="form-input" placeholder="请输入成员姓名" value="{{form.displayName}}" data-field="displayName" bindinput="onInput" />
+      </view>
+      <view class="form-grid">
+        <view class="form-row">
+          <view class="form-label">关系</view>
+          <picker range="{{relationOptions}}" value="{{relationIndex}}" bindchange="onRelationChange">
+            <view class="picker-value">{{form.relation}}</view>
+          </picker>
+        </view>
+        <view class="form-row">
+          <view class="form-label">性别</view>
+          <picker range="{{genderOptions}}" value="{{genderIndex}}" bindchange="onGenderChange">
+            <view class="picker-value">{{form.gender}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="form-row">
+        <view class="form-label">出生日期</view>
+        <picker mode="date" value="{{form.birthday}}" bindchange="onBirthdayChange">
+          <view class="picker-value">{{form.birthday}}</view>
+        </picker>
+      </view>
+      <view class="button-row">
+        <button class="btn-secondary grow" bindtap="resetForm">重置</button>
+        <button class="btn-primary grow" loading="{{saving}}" bindtap="submitForm">{{formMode === 'edit' ? '保存修改' : '添加成员'}}</button>
+      </view>
+    </view>
+  </view>
+  </block>
+</view>

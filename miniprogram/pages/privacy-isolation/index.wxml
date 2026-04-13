@@ -1,0 +1,34 @@
+<view class="page">
+  <view class="hero-card">
+    <view class="hero-title">数据隔离</view>
+    <view class="muted hero-desc">本人和家庭成员档案必须按独立对象隔离，避免错看、错改和混用。</view>
+  </view>
+
+  <view class="section-title page-block-margin">隔离原则</view>
+  <view class="card">
+    <view class="privacy-detail-row">
+      <view class="privacy-detail-dot"></view>
+      <view>每份报告、分析结果和提醒都应绑定到明确的档案对象。</view>
+    </view>
+    <view class="privacy-detail-row">
+      <view class="privacy-detail-dot"></view>
+      <view>切换家庭成员后，只展示该成员名下的报告、趋势和提醒。</view>
+    </view>
+    <view class="privacy-detail-row">
+      <view class="privacy-detail-dot"></view>
+      <view>删除成员前必须先处理其关联报告，避免遗留悬空数据。</view>
+    </view>
+  </view>
+
+  <view class="section-title page-block-margin">当前实现建议</view>
+  <view class="card">
+    <view class="privacy-note">前端：切换成员后应实时刷新列表和摘要，避免继续展示上一位成员的数据。</view>
+    <view class="split-line"></view>
+    <view class="privacy-note">后端：所有报告、OCR 结果、分析结果和提醒都应带 `profileId` 并做权限校验。</view>
+  </view>
+
+  <view class="privacy-action-row page-block-margin">
+    <button class="btn-secondary privacy-action-btn" bindtap="goBackCenter">返回安全中心</button>
+    <button class="btn-primary privacy-action-btn" bindtap="showPolicyNote">查看隐私政策</button>
+  </view>
+</view>

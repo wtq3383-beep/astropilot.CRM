@@ -1,0 +1,30 @@
+.privacy-detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+  padding: 10rpx 0;
+  line-height: 1.75;
+}
+
+.privacy-detail-dot {
+  width: 14rpx;
+  height: 14rpx;
+  margin-top: 12rpx;
+  border-radius: 999rpx;
+  background: #1f5f52;
+  flex-shrink: 0;
+}
+
+.privacy-note {
+  line-height: 1.8;
+  color: #3a3228;
+}
+
+.privacy-action-row {
+  display: flex;
+  gap: 18rpx;
+}
+
+.privacy-action-btn {
+  flex: 1;
+}

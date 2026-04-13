@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "康档管家",
+  "usingComponents": {
+    "state-panel": "/components/state-panel/index"
+  }
+}

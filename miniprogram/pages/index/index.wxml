@@ -1,0 +1,108 @@
+<view class="page">
+  <view class="card empty" wx:if="{{loading}}">加载中...</view>
+  <state-panel
+    wx:elif="{{error}}"
+    iconText="NW"
+    title="首页加载失败"
+    desc="{{error}}"
+    actionText="重新加载"
+    bind:action="loadData"
+  />
+  <block wx:elif="{{dashboard}}">
+  <view class="hero-card">
+    <view class="home-head">
+      <view>
+        <view class="hero-title-lg">康档管家</view>
+        <view class="muted hero-desc-spacious">体检报告存储、OCR识别、指标分析与家庭健康管理</view>
+      </view>
+      <view class="tag risk-pill {{dashboard.latestReport && dashboard.latestReport.riskLevel === 'high' ? 'risk-high' : dashboard.latestReport && dashboard.latestReport.riskLevel === 'medium' ? 'risk-medium' : 'risk-low'}}">
+        {{dashboard.latestReport ? (dashboard.latestReport.riskLevel === 'high' ? '高风险关注' : dashboard.latestReport.riskLevel === 'medium' ? '中风险关注' : '低风险稳定') : '暂无报告'}}
+      </view>
+    </view>
+
+    <scroll-view scroll-x="true" class="profile-scroll" enable-flex="true">
+      <view
+        wx:for="{{profileOptions}}"
+        wx:key="id"
+        class="tag profile-chip {{item.id === dashboard.profile.id ? 'active-profile-chip' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onProfileChange"
+        hover-class="profile-chip-hover"
+        hover-stay-time="80"
+      >
+        {{item.name}} · {{item.relation}}
+      </view>
+    </scroll-view>
+
+    <view class="grid-2 home-stat-grid">
+      <view class="card stat-card" wx:for="{{statCards}}" wx:key="key">
+        <view class="stat-card-head">
+          <view class="stat-icon">{{item.iconText}}</view>
+          <view class="label">{{item.label}}</view>
+        </view>
+        <view class="value">{{item.value}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title page-block-margin">最近一次体检</view>
+  <view class="card latest-report-card" wx:if="{{dashboard.latestReport}}">
+    <view class="row latest-report-head">
+      <view>
+        <view class="card-title">{{dashboard.latestReport.hospital}}</view>
+        <view class="muted card-subtitle">{{dashboard.latestReport.checkDate}} · {{dashboard.profile.name}}</view>
+      </view>
+      <view class="tag risk-pill {{dashboard.latestReport.riskLevel === 'high' ? 'risk-high' : dashboard.latestReport.riskLevel === 'medium' ? 'risk-medium' : 'risk-low'}}">
+        {{dashboard.latestReport.riskLevel === 'high' ? '高风险' : dashboard.latestReport.riskLevel === 'medium' ? '中风险' : '低风险'}}
+      </view>
+    </view>
+    <view class="report-summary">{{dashboard.latestReport.summary}}</view>
+    <view class="chip-row home-chip-row">
+      <text class="tag">异常 {{dashboard.latestReport.abnormalCount}}</text>
+      <text class="tag">变好 {{dashboard.latestReport.betterCount}}</text>
+      <text class="tag">变坏 {{dashboard.latestReport.worseCount}}</text>
+    </view>
+    <view class="action-row page-block-margin">
+      <button class="btn-primary strong-action" size="mini" bindtap="goDetail">查看详情</button>
+      <button class="btn-secondary strong-action" size="mini" bindtap="goAnalysis">年度分析</button>
+    </view>
+  </view>
+
+  <view class="section-title page-block-margin">快捷入口</view>
+  <view class="grid-2 home-quick-grid">
+    <view
+      class="card quick-card card-pressable"
+      wx:for="{{quickActions}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onQuickActionTap"
+      hover-class="pressable-hover"
+      hover-stay-time="80"
+    >
+      <view class="quick-icon">{{item.iconText}}</view>
+      <view class="quick-title">{{item.title}}</view>
+      <view class="muted text-top-gap-sm">{{item.desc}}</view>
+    </view>
+  </view>
+
+  <view class="section-title page-block-margin">提醒事项</view>
+  <view class="card" wx:if="{{reminderCards.length}}">
+    <view wx:for="{{reminderCards}}" wx:key="id" class="reminder-card-row">
+      <view class="reminder-card-main">
+        <view class="reminder-bullet"></view>
+        <view class="reminder-text">{{item.text}}</view>
+      </view>
+      <view class="reminder-action" data-index="{{index}}" bindtap="handleReminderAction">{{item.actionText}} ></view>
+    </view>
+  </view>
+  <state-panel
+    wx:else
+    iconText="OK"
+    title="当前没有需要处理的提醒"
+    desc="最近体检结果已归档，可继续补充家庭成员报告或查看年度分析。"
+    actionText="查看报告"
+    actionType="secondary"
+    bind:action="goReports"
+  />
+  </block>
+</view>

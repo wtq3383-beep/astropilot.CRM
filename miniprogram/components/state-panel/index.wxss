@@ -1,0 +1,34 @@
+.state-panel {
+  text-align: center;
+  padding: 60rpx 34rpx;
+}
+
+.state-panel-icon {
+  width: 88rpx;
+  height: 88rpx;
+  margin: 0 auto;
+  border-radius: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #1f5f52 0%, #2f7e6e 100%);
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.state-panel-title {
+  margin-top: 20rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2d2a26;
+}
+
+.state-panel-desc {
+  margin-top: 10rpx;
+  line-height: 1.7;
+}
+
+.state-panel-btn {
+  margin-top: 26rpx;
+}

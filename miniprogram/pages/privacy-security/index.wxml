@@ -1,0 +1,57 @@
+<view class="page">
+  <view class="hero-card">
+    <view class="hero-title">隐私与安全</view>
+    <view class="muted hero-desc">所有分析建议仅作为健康管理参考，不输出确诊或治疗方案类医学表述。</view>
+  </view>
+
+  <view class="section-title page-block-margin">安全说明</view>
+  <view class="list-gap">
+    <view class="privacy-card card privacy-card-clickable" bindtap="openIsolation" hover-class="privacy-card-hover" hover-stay-time="80">
+      <view class="privacy-card-main">
+        <view class="privacy-card-title-row">
+          <view class="privacy-card-title-wrap">
+            <view class="privacy-card-icon">DS</view>
+            <view class="privacy-card-title">数据隔离</view>
+          </view>
+          <view class="privacy-card-badge">隔离</view>
+        </view>
+        <view class="privacy-card-desc">本人和家庭成员档案按独立对象隔离，避免错看、错改和混用。</view>
+      </view>
+      <view class="arrow-text">></view>
+    </view>
+
+    <view class="privacy-card card privacy-card-clickable" bindtap="openAccessControl" hover-class="privacy-card-hover" hover-stay-time="80">
+      <view class="privacy-card-main">
+        <view class="privacy-card-title-row">
+          <view class="privacy-card-title-wrap">
+            <view class="privacy-card-icon">AC</view>
+            <view class="privacy-card-title">访问控制</view>
+          </view>
+          <view class="privacy-card-badge">权限</view>
+        </view>
+        <view class="privacy-card-desc">健康数据应采用最小权限访问，仅在必要页面和必要流程中展示。</view>
+      </view>
+      <view class="arrow-text">></view>
+    </view>
+
+    <view class="privacy-card card privacy-card-clickable" bindtap="openLogoutCard" hover-class="privacy-card-hover" hover-stay-time="80">
+      <view class="privacy-card-main">
+        <view class="privacy-card-title-row">
+          <view class="privacy-card-title-wrap">
+            <view class="privacy-card-icon">LO</view>
+            <view class="privacy-card-title">账号注销</view>
+          </view>
+          <view class="privacy-card-badge">注销</view>
+        </view>
+        <view class="privacy-card-desc">用户可发起注销，进入数据删除流程或待删除状态。</view>
+      </view>
+      <view class="arrow-text">></view>
+    </view>
+  </view>
+
+  <view class="logout-action-wrap">
+    <view class="logout-fake-btn" bindtap="handleLogout" hover-class="logout-fake-btn-hover" hover-stay-time="80">
+      查看注销流程
+    </view>
+  </view>
+</view>

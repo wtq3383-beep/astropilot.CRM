@@ -1,0 +1,47 @@
+<view class="page">
+  <navigator
+    class="hero-card profile-hero-nav"
+    url="/pages/profile-detail/index"
+    hover-class="profile-nav-hover"
+    hover-stay-time="80"
+  >
+    <view class="profile-hero-top">
+      <view class="profile-hero-copy">
+        <view class="hero-title">我的</view>
+        <view class="muted hero-desc">{{profileSummary.desc}}</view>
+      </view>
+      <view class="profile-hero-avatar">我</view>
+    </view>
+    <view class="profile-hero-footer">
+      <view>
+        <view class="profile-hero-name">{{profileSummary.name}}</view>
+        <view class="muted text-top-gap-sm">{{profileSummary.status}}</view>
+      </view>
+      <view class="arrow-text">></view>
+    </view>
+  </navigator>
+
+  <view class="section-title page-block-margin">服务与设置</view>
+  <view class="list-gap">
+    <navigator
+      class="profile-card card card-pressable"
+      wx:for="{{menuList}}"
+      wx:key="key"
+      url="{{item.url}}"
+      hover-class="profile-nav-hover"
+      hover-stay-time="80"
+    >
+      <view class="profile-card-main">
+        <view class="profile-card-title-row">
+          <view class="profile-card-title-wrap">
+            <view class="profile-card-icon">{{item.iconText}}</view>
+            <view class="profile-card-title">{{item.title}}</view>
+          </view>
+          <view class="profile-card-badge">{{item.badge}}</view>
+        </view>
+        <view class="profile-card-desc">{{item.desc}}</view>
+      </view>
+      <view class="arrow-text">></view>
+    </navigator>
+  </view>
+</view>

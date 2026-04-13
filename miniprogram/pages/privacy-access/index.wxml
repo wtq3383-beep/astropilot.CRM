@@ -1,0 +1,34 @@
+<view class="page">
+  <view class="hero-card">
+    <view class="hero-title">访问控制</view>
+    <view class="muted hero-desc">健康数据应采用最小权限访问，仅在必要页面和必要流程中展示。</view>
+  </view>
+
+  <view class="section-title page-block-margin">展示边界</view>
+  <view class="card">
+    <view class="privacy-detail-row">
+      <view class="privacy-detail-dot"></view>
+      <view>页面只展示当前档案对象所需数据，避免跨成员误读。</view>
+    </view>
+    <view class="privacy-detail-row">
+      <view class="privacy-detail-dot"></view>
+      <view>上传、OCR 校对、报告详情、趋势分析等流程都应按成员上下文读取数据。</view>
+    </view>
+    <view class="privacy-detail-row">
+      <view class="privacy-detail-dot"></view>
+      <view>涉及删除、导出和注销等高风险操作时，应增加二次确认。</view>
+    </view>
+  </view>
+
+  <view class="section-title page-block-margin">技术建议</view>
+  <view class="card">
+    <view class="privacy-note">前端：路由进入详情页时应带清晰上下文，避免误操作到非当前成员数据。</view>
+    <view class="split-line"></view>
+    <view class="privacy-note">后端：所有查询和写操作都应做 token 鉴权、用户归属校验与 `profileId` 权限校验。</view>
+  </view>
+
+  <view class="privacy-action-row page-block-margin">
+    <button class="btn-secondary privacy-action-btn" bindtap="goBackCenter">返回安全中心</button>
+    <button class="btn-primary privacy-action-btn" bindtap="showPolicyNote">查看隐私政策</button>
+  </view>
+</view>

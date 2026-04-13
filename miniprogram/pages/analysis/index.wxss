@@ -1,0 +1,58 @@
+.year-switcher {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.year-value {
+  padding: 12rpx 20rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.72);
+  color: #1e5b4f;
+  font-weight: 700;
+}
+
+.analysis-stat-grid {
+  margin-top: 24rpx;
+}
+
+.analysis-stat-card {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.analysis-list-card {
+  padding: 24rpx 28rpx;
+}
+
+.analysis-list-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+  padding: 12rpx 0;
+  line-height: 1.7;
+}
+
+.analysis-bullet {
+  width: 14rpx;
+  height: 14rpx;
+  margin-top: 12rpx;
+  border-radius: 999rpx;
+  flex-shrink: 0;
+}
+
+.analysis-bullet-good {
+  background: #1b6a49;
+}
+
+.analysis-bullet-bad {
+  background: #aa342d;
+}
+
+.analysis-bullet-alert {
+  background: #c17800;
+}
+
+.analysis-bullet-note {
+  background: #1f5f52;
+}

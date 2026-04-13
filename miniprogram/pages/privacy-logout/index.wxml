@@ -1,0 +1,36 @@
+<view class="page">
+  <view class="hero-card">
+    <view class="hero-title">账号注销</view>
+    <view class="muted hero-desc">注销后应触发数据删除流程或待删除状态，并向用户明确展示处理时效和影响范围。</view>
+  </view>
+
+  <view class="section-title page-block-margin">注销流程</view>
+  <view class="card">
+    <view class="privacy-detail-row">
+      <view class="privacy-step">1</view>
+      <view>用户发起注销申请，并确认影响范围。</view>
+    </view>
+    <view class="privacy-detail-row">
+      <view class="privacy-step">2</view>
+      <view>系统进入数据删除流程或待删除状态，并停止后续提醒。</view>
+    </view>
+    <view class="privacy-detail-row">
+      <view class="privacy-step">3</view>
+      <view>完成处理后，应向用户反馈结果和生效时间。</view>
+    </view>
+  </view>
+
+  <view class="section-title page-block-margin">当前状态</view>
+  <view class="card">
+    <view class="privacy-note">当前页面为演示版，尚未接入真实注销能力。正式接入前，需要同步完善账号校验、数据删除队列和结果通知。</view>
+  </view>
+
+  <view class="page-block-margin">
+    <button class="btn-secondary logout-page-btn" bindtap="confirmLogout">查看注销流程说明</button>
+  </view>
+
+  <view class="privacy-action-row page-block-margin">
+    <button class="btn-secondary privacy-action-btn" bindtap="goBackCenter">返回安全中心</button>
+    <button class="btn-primary privacy-action-btn" bindtap="showPolicyNote">查看隐私政策</button>
+  </view>
+</view>

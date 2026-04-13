@@ -1,0 +1,29 @@
+.policy-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+  padding: 10rpx 0;
+  line-height: 1.75;
+}
+
+.policy-dot {
+  width: 14rpx;
+  height: 14rpx;
+  margin-top: 12rpx;
+  border-radius: 999rpx;
+  background: #1f5f52;
+  flex-shrink: 0;
+}
+
+.policy-note {
+  line-height: 1.8;
+  color: #3a3228;
+}
+
+.policy-action-row {
+  display: flex;
+}
+
+.policy-action-btn {
+  width: 100%;
+}

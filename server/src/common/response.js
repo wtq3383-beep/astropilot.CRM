@@ -1,0 +1,20 @@
+function ok(data = {}, message = 'ok') {
+  return {
+    code: 0,
+    message,
+    data
+  };
+}
+
+function fail(message = 'error', code = 1, data = null) {
+  return {
+    code,
+    message,
+    data
+  };
+}
+
+module.exports = {
+  ok,
+  fail
+};

@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="card empty" wx:if="{{loading}}">加载中...</view>
+  <state-panel
+    wx:elif="{{error}}"
+    iconText="NW"
+    title="报告加载失败"
+    desc="{{error}}"
+    actionText="重新加载"
+    bind:action="onShow"
+  />
+  <block wx:else>
+  <view class="hero-card">
+    <view class="hero-title">{{profileName}}的体检报告</view>
+    <view class="muted hero-desc">支持按年份管理、查看 OCR 校对状态与风险摘要</view>
+    <button class="btn-primary button-top-gap" size="mini" bindtap="goUpload">新增报告</button>
+  </view>
+
+  <view class="section-title page-block-margin">报告列表</view>
+  <view class="list-gap" wx:if="{{reports.length}}">
+    <view class="card report-card card-pressable" wx:for="{{reports}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail" hover-class="report-card-hover" hover-stay-time="80">
+      <view class="row report-head">
+        <view>
+          <view class="card-title">{{item.year}} · {{item.hospital}}</view>
+          <view class="muted card-subtitle">{{item.checkDate}}</view>
+        </view>
+        <view class="tag risk-pill {{item.riskLevel === 'high' ? 'risk-high' : item.riskLevel === 'medium' ? 'risk-medium' : 'risk-low'}}">
+          {{item.riskLevel === 'high' ? '高风险' : item.riskLevel === 'medium' ? '中风险' : '低风险'}}
+        </view>
+      </view>
+      <view class="report-summary">{{item.summary}}</view>
+      <view class="chip-row report-chip-row">
+        <block wx:for="{{item.tags}}" wx:key="*this">
+          <text wx:if="{{item === 'OCR已校对'}}" class="status-chip status-success">{{item}}</text>
+          <text wx:elif="{{item === '复查'}}" class="status-chip status-warning">{{item}}</text>
+          <text wx:elif="{{item === '年度体检'}}" class="status-chip status-info">{{item}}</text>
+          <text wx:else class="status-chip status-neutral">{{item}}</text>
+        </block>
+      </view>
+      <view class="split-line"></view>
+      <view class="row report-foot">
+        <text class="muted">异常 {{item.abnormalCount}} 项</text>
+        <text class="muted">改善 {{item.betterCount}} 项</text>
+      </view>
+    </view>
+  </view>
+  <state-panel
+    wx:else
+    iconText="RP"
+    title="还没有体检报告"
+    desc="先上传第一份报告，后续才能进行 OCR 校对、趋势分析和年度健康总结。"
+    actionText="立即上传"
+    bind:action="goUpload"
+  />
+  </block>
+</view>

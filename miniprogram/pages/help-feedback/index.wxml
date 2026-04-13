@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="hero-card">
+    <view class="hero-title">帮助与反馈</view>
+    <view class="muted hero-desc">提供使用帮助、常见问题与问题反馈入口，形成产品闭环。</view>
+  </view>
+
+  <view class="section-title page-block-margin">常见问题</view>
+  <view class="card">
+    <view class="policy-row">
+      <view class="policy-dot"></view>
+      <view>上传报告后，可在 OCR 校对页确认识别结果并保存。</view>
+    </view>
+    <view class="policy-row">
+      <view class="policy-dot"></view>
+      <view>切换家庭成员后，首页、报告页和分析页都会按当前成员刷新。</view>
+    </view>
+    <view class="policy-row">
+      <view class="policy-dot"></view>
+      <view>如需删除成员，请先处理其名下报告，避免删除失败。</view>
+    </view>
+  </view>
+
+  <view class="section-title page-block-margin">反馈入口</view>
+  <view class="card">
+    <view class="policy-note">当前版本可先接入企业微信、邮箱或客服系统。正式上线前建议增加问题分类、截图上传和处理进度追踪。</view>
+  </view>
+
+  <view class="page-block-margin">
+    <button class="btn-primary policy-action-btn" bindtap="showFeedbackTip">提交反馈说明</button>
+  </view>
+</view>

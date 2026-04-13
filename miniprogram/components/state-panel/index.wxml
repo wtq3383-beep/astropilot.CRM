@@ -1,0 +1,13 @@
+<view class="state-panel card">
+  <view class="state-panel-icon">{{iconText}}</view>
+  <view class="state-panel-title">{{title}}</view>
+  <view class="muted state-panel-desc">{{desc}}</view>
+  <button
+    wx:if="{{actionText}}"
+    class="{{actionType === 'secondary' ? 'btn-secondary' : 'btn-primary'}} state-panel-btn"
+    size="mini"
+    bindtap="onActionTap"
+  >
+    {{actionText}}
+  </button>
+</view>

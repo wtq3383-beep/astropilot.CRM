@@ -1,0 +1,15 @@
+{
+  "name": "jiandangguanjia-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "康档管家后端服务骨架",
+  "main": "src/app.js",
+  "scripts": {
+    "dev": "node src/app.js",
+    "start": "node src/app.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  }
+}

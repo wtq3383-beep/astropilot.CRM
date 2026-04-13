@@ -1,0 +1,44 @@
+.ocr-check-tip {
+  margin-top: 20rpx;
+}
+
+.ocr-form-card,
+.ocr-indicator-card {
+  background: linear-gradient(180deg, #fffdf8 0%, #f5eee1 100%);
+}
+
+.ocr-indicator-card {
+  padding: 28rpx;
+}
+
+.ocr-indicator-grid {
+  margin-top: 14rpx;
+}
+
+.form-row {
+  margin-bottom: 24rpx;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #7e7464;
+  margin-bottom: 12rpx;
+}
+
+.form-input {
+  background: #fffdf8;
+  border: 1rpx solid #eadfcf;
+  border-radius: 18rpx;
+  padding: 18rpx 20rpx;
+  box-sizing: border-box;
+}
+
+.ocr-submit-btn {
+  width: 100%;
+}

@@ -1,0 +1,113 @@
+.home-error-card {
+  text-align: center;
+  padding: 60rpx 34rpx;
+}
+
+.empty-state-icon {
+  width: 88rpx;
+  height: 88rpx;
+  margin: 0 auto;
+  border-radius: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #1f5f52 0%, #2f7e6e 100%);
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.empty-state-title {
+  margin-top: 20rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.empty-upload-btn {
+  margin-top: 26rpx;
+}
+
+.upload-form-card {
+  background: linear-gradient(180deg, #fffdf8 0%, #f5eee1 100%);
+}
+
+.form-row {
+  margin-bottom: 24rpx;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #7e7464;
+  margin-bottom: 12rpx;
+}
+
+.form-input,
+.form-textarea,
+.picker-field {
+  background: #fffdf8;
+  border: 1rpx solid #eadfcf;
+  border-radius: 18rpx;
+  padding: 18rpx 20rpx;
+  box-sizing: border-box;
+}
+
+.picker-field {
+  min-height: 76rpx;
+}
+
+.form-textarea {
+  width: 100%;
+  height: 140rpx;
+}
+
+.upload-action-card {
+  min-height: 220rpx;
+}
+
+.upload-action-icon {
+  width: 74rpx;
+  height: 74rpx;
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #1f5f52 0%, #2f7e6e 100%);
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.ocr-flow-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20rpx;
+}
+
+.upload-main-btn {
+  width: 100%;
+}
+
+.ocr-preview {
+  margin-top: 24rpx;
+}
+
+.ocr-preview-row {
+  margin-top: 16rpx;
+}
+
+.upload-footer-actions {
+  display: flex;
+  gap: 18rpx;
+}
+
+.grow {
+  flex: 1;
+}

@@ -1,0 +1,61 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/reports/index",
+    "pages/upload/index",
+    "pages/ocr-review/index",
+    "pages/report-detail/index",
+    "pages/analysis/index",
+    "pages/trend/index",
+    "pages/family/index",
+    "pages/profile/index",
+    "pages/profile-detail/index",
+    "pages/reminder-settings/index",
+    "pages/data-export/index",
+    "pages/privacy-security/index",
+    "pages/privacy-isolation/index",
+    "pages/privacy-access/index",
+    "pages/privacy-logout/index",
+    "pages/privacy-policy/index",
+    "pages/help-feedback/index",
+    "pages/about-us/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "康档管家",
+    "navigationBarBackgroundColor": "#F7F4EC",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F4EFE6",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7E7464",
+    "selectedColor": "#1E5B4F",
+    "backgroundColor": "#FFFDF9",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/reports/index",
+        "text": "报告"
+      },
+      {
+        "pagePath": "pages/family/index",
+        "text": "家庭"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

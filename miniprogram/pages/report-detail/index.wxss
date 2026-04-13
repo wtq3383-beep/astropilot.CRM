@@ -1,0 +1,62 @@
+.detail-head {
+  align-items: flex-start;
+}
+
+.risk-pill {
+  margin-right: 0;
+  font-weight: 700;
+  box-shadow: 0 10rpx 22rpx rgba(84, 59, 15, 0.12);
+}
+
+.detail-summary {
+  margin-top: 20rpx;
+  line-height: 1.8;
+  color: #3a3228;
+}
+
+.detail-tag-row {
+  margin-top: 18rpx;
+}
+
+.indicator-card {
+  padding: 28rpx;
+}
+
+.indicator-head {
+  align-items: flex-start;
+}
+
+.indicator-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2b251f;
+}
+
+.indicator-value-box {
+  text-align: right;
+}
+
+.indicator-value {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1f5f52;
+}
+
+.indicator-status {
+  margin-top: 8rpx;
+  margin-right: 0;
+}
+
+.indicator-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.indicator-link {
+  flex-shrink: 0;
+  color: #1f5f52;
+  font-weight: 700;
+  font-size: 24rpx;
+}

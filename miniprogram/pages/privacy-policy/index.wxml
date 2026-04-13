@@ -1,0 +1,49 @@
+<view class="page">
+  <view class="hero-card">
+    <view class="hero-title">隐私政策</view>
+    <view class="muted hero-desc">以下内容为演示版政策结构，用于说明康档管家在正式上线前应补齐的隐私与数据处理约定。</view>
+  </view>
+
+  <view class="section-title page-block-margin">信息收集范围</view>
+  <view class="card">
+    <view class="policy-row">
+      <view class="policy-dot"></view>
+      <view>基础账号信息：昵称、头像、登录标识等。</view>
+    </view>
+    <view class="policy-row">
+      <view class="policy-dot"></view>
+      <view>健康档案信息：本人及家庭成员姓名、关系、性别、出生日期等。</view>
+    </view>
+    <view class="policy-row">
+      <view class="policy-dot"></view>
+      <view>体检报告信息：图片、PDF、OCR 结构化结果、指标明细、分析结果和提醒记录。</view>
+    </view>
+  </view>
+
+  <view class="section-title page-block-margin">使用目的</view>
+  <view class="card">
+    <view class="policy-note">用于完成体检报告归档、OCR 识别、趋势分析、年度摘要、家庭成员管理和提醒服务。</view>
+    <view class="split-line"></view>
+    <view class="policy-note">所有分析建议仅作为健康管理参考，不作为医疗诊断依据。</view>
+  </view>
+
+  <view class="section-title page-block-margin">用户权利</view>
+  <view class="card">
+    <view class="policy-row">
+      <view class="policy-dot"></view>
+      <view>可查看、修改和删除本人及家庭成员档案信息。</view>
+    </view>
+    <view class="policy-row">
+      <view class="policy-dot"></view>
+      <view>可导出报告和结构化数据。</view>
+    </view>
+    <view class="policy-row">
+      <view class="policy-dot"></view>
+      <view>可发起账号注销，并进入数据删除流程或待删除状态。</view>
+    </view>
+  </view>
+
+  <view class="policy-action-row page-block-margin">
+    <button class="btn-secondary policy-action-btn" bindtap="goBack">返回上一页</button>
+  </view>
+</view>

@@ -1,0 +1,16 @@
+.policy-note {
+  line-height: 1.8;
+  color: #3a3228;
+}
+
+.about-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.about-value {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2d2a26;
+}

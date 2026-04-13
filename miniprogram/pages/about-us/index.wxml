@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="hero-card">
+    <view class="hero-title">关于我们</view>
+    <view class="muted hero-desc">康档管家专注于体检报告归档、OCR 识别、趋势分析与家庭健康档案管理。</view>
+  </view>
+
+  <view class="section-title page-block-margin">产品定位</view>
+  <view class="card">
+    <view class="policy-note">面向个人和家庭用户，提供长期、结构化、可分析的健康档案管理能力。</view>
+  </view>
+
+  <view class="section-title page-block-margin">版本信息</view>
+  <view class="card">
+    <view class="about-row">
+      <text class="muted">当前版本</text>
+      <text class="about-value">{{version}}</text>
+    </view>
+    <view class="split-line"></view>
+    <view class="about-row">
+      <text class="muted">产品名称</text>
+      <text class="about-value">康档管家</text>
+    </view>
+  </view>
+
+  <view class="section-title page-block-margin">合规说明</view>
+  <view class="card">
+    <view class="policy-note">所有分析结果仅供健康管理参考，不构成医疗诊断建议。正式上线前应同步完善隐私政策、账号注销和数据隔离机制。</view>
+  </view>
+</view>

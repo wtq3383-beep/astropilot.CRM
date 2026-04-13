@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="hero-card">
+    <view style="font-size: 42rpx; font-weight: 700;">提醒设置</view>
+    <view class="muted" style="margin-top: 8rpx;">管理年度体检、复查和 OCR 处理提醒，避免遗漏关键健康任务。</view>
+  </view>
+
+  <view class="list-gap" style="margin-top: 28rpx;">
+    <view class="card" wx:for="{{reminderItems}}" wx:key="key">
+      <view class="row" style="align-items:flex-start;">
+        <view style="flex:1; min-width:0;">
+          <view style="font-size: 32rpx; font-weight: 700;">{{item.title}}</view>
+          <view class="muted" style="margin-top: 8rpx; line-height: 1.6;">{{item.desc}}</view>
+        </view>
+        <switch checked="{{item.enabled}}" color="#1E5B4F" data-index="{{index}}" bindchange="onSwitchChange" />
+      </view>
+    </view>
+  </view>
+
+  <button class="btn-primary" bindtap="saveSettings">保存设置</button>
+</view>
