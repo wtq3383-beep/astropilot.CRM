@@ -1,0 +1,8 @@
+{
+  "name": "星域领航 (AstroPilot)",
+  "description": "下一代外贸智能领航系统，助力中国企业品牌出海。集成 AI 营销、全球销售漏斗、客户深度分析等核心功能。",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
