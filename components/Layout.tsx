@@ -29,7 +29,7 @@ const SidebarLink: React.FC<{ to: string, icon: string, label: string, active: b
   </Link>
 );
 
-const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+const Layout: React.FC<{ children: React.ReactNode; onLogout: () => void }> = ({ children, onLogout }) => {
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isQuickAddOpen, setIsQuickAddOpen] = useState(false);
@@ -130,6 +130,13 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                   <i className="fas fa-cog"></i>
                 </Link>
               </div>
+              <button
+                onClick={onLogout}
+                className="mt-4 w-full flex items-center justify-center space-x-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 text-xs font-bold text-slate-300 transition-all hover:bg-white/10 hover:text-white"
+              >
+                <i className="fas fa-right-from-bracket"></i>
+                <span>退出登录</span>
+              </button>
             </div>
           </div>
         </div>

@@ -43,6 +43,13 @@ const App: React.FC = () => {
     sessionStorage.setItem('landingDismissed', 'true');
   };
 
+  const handleLogout = () => {
+    sessionStorage.removeItem('isLoggedIn');
+    sessionStorage.removeItem('landingDismissed');
+    setIsLoggedIn(false);
+    setShowLanding(true);
+  };
+
   return (
     <CustomerProvider>
       <AnimatePresence mode="wait">
@@ -55,7 +62,7 @@ const App: React.FC = () => {
         ) : (
           <motion.div key="app" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="h-full">
             <Router>
-              <Layout>
+              <Layout onLogout={handleLogout}>
                 <Routes>
                   <Route path="/" element={<Dashboard />} />
                   <Route path="/customers" element={<Customers />} />
