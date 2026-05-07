@@ -15,9 +15,11 @@ View your app in AI Studio: https://ai.studio/apps/9ec785ba-401c-4cb2-b352-adda4
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. Set `OPENAI_API_KEY` and `GEMINI_API_KEY` in `.env.local`
+3. Run the frontend only:
    `npm run dev`
+4. Run frontend plus Vercel API routes:
+   `npm run dev:vercel`
 
 ## CRM OpenAI API
 
@@ -25,6 +27,9 @@ Set `OPENAI_API_KEY` in your local environment or `.env.local`, then call the ba
 
 Full reference:
 `docs/crm-ai-api.md`
+
+Vercel deployment guide:
+`docs/vercel-deploy.md`
 
 Alibaba Cloud deployment guide:
 `docs/deploy-aliyun.md`

@@ -35,7 +35,11 @@ const Marketing: React.FC = () => {
     setVeoLoading(true);
     try {
       const url = await generateVeoVideo(selectedFile, prompt || 'Make this product image dynamic and cinematic for a global marketing campaign.');
-      if (url) setVideoUrl(url);
+      if (url) {
+        setVideoUrl(url);
+      } else {
+        alert('当前 Vercel 部署未启用 Veo 视频生成功能。');
+      }
     } catch (err) {
       console.error(err);
     } finally {
