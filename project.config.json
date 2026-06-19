@@ -2,7 +2,7 @@
   "miniprogramRoot": "miniprogram/",
   "projectname": "jiandangguanjia",
   "description": "康档管家微信小程序",
-  "appid": "touristappid",
+  "appid": "wx123726670",
   "compileType": "miniprogram",
   "libVersion": "3.6.5",
   "packOptions": {
