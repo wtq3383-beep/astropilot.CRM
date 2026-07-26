@@ -1,0 +1,11 @@
+<view class="product-card kd-card kd-card-pad" bindtap="onTap" hover-class="kd-hover">
+  <view class="product-head kd-between">
+    <text class="product-title">{{product.title}}</text>
+    <text class="product-tag">{{product.tag}}</text>
+  </view>
+  <text class="product-desc">{{product.desc}}</text>
+  <view class="product-bottom kd-between">
+    <text class="product-source">来自 {{product.source}}</text>
+    <text class="product-link">查看详情 ›</text>
+  </view>
+</view>

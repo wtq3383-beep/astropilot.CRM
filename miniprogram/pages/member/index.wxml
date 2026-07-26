@@ -1,0 +1,92 @@
+<view class="kd-page">
+  <!-- 当前会员状态 -->
+  <view class="kd-card kd-card-pad">
+    <view class="kd-between">
+      <view>
+        <text class="kd-title">我的会员</text>
+        <text class="member-badge {{isVip ? 'badge-vip' : 'badge-free'}}">{{levelName}}</text>
+      </view>
+      <view wx:if="{{isVip}}" class="expire-info">
+        <text class="kd-caption">{{expireText}}</text>
+      </view>
+    </view>
+
+    <!-- 会员权益使用情况 -->
+    <view class="kd-gap">
+      <view class="usage-grid">
+        <view class="usage-item">
+          <text class="usage-value">{{usage.ocrUsed}}/{{usage.ocrLimit}}</text>
+          <text class="usage-label">OCR识别</text>
+        </view>
+        <view class="usage-item">
+          <text class="usage-value">{{usage.pdfRemaining === Infinity ? '不限' : usage.pdfRemaining}}</text>
+          <text class="usage-label">PDF剩余</text>
+        </view>
+        <view class="usage-item">
+          <text class="usage-value">{{usage.aiUsed}}/{{usage.aiLimit}}</text>
+          <text class="usage-label">AI解读</text>
+        </view>
+        <view class="usage-item">
+          <text class="usage-value">{{usage.cloudUsed ? '已开启' : '未开启'}}</text>
+          <text class="usage-label">云端存储</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 非会员升级引导 -->
+  <view wx:if="{{!isVip}}" class="kd-gap">
+    <view class="upgrade-tip kd-card kd-card-pad">
+      <text class="upgrade-title">升级会员解锁全部功能</text>
+      <text class="kd-subtitle">OCR批量识别 · 云端存储 · PDF导出 · AI解读 · 跨设备同步</text>
+    </view>
+  </view>
+
+  <!-- 会员方案 -->
+  <text class="kd-section-title">选择方案</text>
+  <view class="plan-list">
+    <view wx:for="{{plans}}" wx:key="id" class="plan-wrap">
+      <membership-card
+        plan="{{item}}"
+        highlighted="{{item.id === 'annual'}}"
+        bind:select="onSelectPlan"
+      />
+    </view>
+  </view>
+
+  <text class="kd-section-title">版本权益对比</text>
+  <view class="compare-card kd-card">
+    <view class="compare-row compare-head">
+      <text class="compare-name">功能</text><text>免费版</text><text>会员</text>
+    </view>
+    <view class="compare-row"><text class="compare-name">PDF 导出</text><text>每月2次</text><text>不限</text></view>
+    <view class="compare-row"><text class="compare-name">Excel 导出</text><text>锁定</text><text>不限</text></view>
+    <view class="compare-row"><text class="compare-name">云端同步</text><text>仅本地</text><text>支持</text></view>
+    <view class="compare-row"><text class="compare-name">广告</text><text>轻量展示</text><text>自动屏蔽</text></view>
+  </view>
+
+  <text class="kd-section-title">按需购买增值服务</text>
+  <view class="addon-grid">
+    <view wx:for="{{addons}}" wx:key="id" class="addon-card kd-card kd-card-pad" data-product="{{item}}" bindtap="onBuyAddon" hover-class="kd-hover">
+      <text class="addon-name">{{item.name}}</text>
+      <text class="addon-price">¥{{item.price}}</text>
+      <text class="addon-action">立即购买</text>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="kd-gap">
+    <view class="kd-card kd-card-pad" bindtap="goInvite" hover-class="kd-hover">
+      <view class="kd-between">
+        <view class="kd-flex">
+          <view class="kd-list-icon" style="background:#eaf8ef;color:#1f9b54;">礼</view>
+          <view class="kd-list-main">
+            <text class="kd-list-title">邀请有礼</text>
+            <text class="kd-list-desc">分享好友，双方各得{{rewardDays}}天会员</text>
+          </view>
+        </view>
+        <text class="kd-arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>

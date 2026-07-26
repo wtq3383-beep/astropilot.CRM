@@ -1,3 +1,6 @@
 {
-  "usingComponents": {}
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "复查与随访",
+  "navigationBarBackgroundColor": "#0f4088",
+  "navigationBarTextStyle": "white"
 }

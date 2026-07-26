@@ -1,0 +1,15 @@
+<view wx:if="{{visible}}" class="ad-container kd-gap">
+  <view class="ad-banner" bindtap="onTap" hover-class="kd-hover">
+    <view class="ad-content">
+      <text class="ad-label">广告</text>
+      <view class="ad-copy">
+        <text class="ad-title">{{ad.title}}</text>
+        <text class="ad-desc">{{ad.desc}}</text>
+      </view>
+    </view>
+    <text class="ad-arrow">›</text>
+  </view>
+  <view class="ad-sponsor">
+    <text>{{ad.sponsor}}</text>
+  </view>
+</view>

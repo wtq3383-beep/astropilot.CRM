@@ -1,42 +1,61 @@
+var membership = require('../../services/membership');
+
 Page({
   data: {
+    expanded: '',
+    hasChronicPackage: false,
     reminderItems: [
       {
-        key: 'annualCheck',
-        title: '年度体检提醒',
+        key: 'review',
+        title: '复查计划',
+        desc: '针对异常指标安排复查时间轴',
+        enabled: true
+      },
+      {
+        key: 'follow',
+        title: '随访提醒',
+        desc: '定期提醒家人关注指标变化',
+        enabled: true
+      },
+      {
+        key: 'annual',
+        title: '年度体检',
         desc: '每年固定时间提醒安排体检',
-        enabled: true
-      },
-      {
-        key: 'reviewCheck',
-        title: '复查提醒',
-        desc: '针对持续异常指标进行复查通知',
-        enabled: true
-      },
-      {
-        key: 'ocrResult',
-        title: 'OCR 识别完成提醒',
-        desc: '报告识别和校对结果完成后提醒查看',
         enabled: false
       }
     ]
   },
-  onLoad() {
+
+  onLoad: function () {
     wx.setNavigationBarTitle({
-      title: '提醒设置'
+      title: '复查与随访'
     });
+    this.setData({ hasChronicPackage: membership.can('chronicPackage') });
   },
-  onSwitchChange(event) {
-    const index = Number(event.currentTarget.dataset.index);
-    const value = event.detail.value;
+
+  onSwitchChange: function (event) {
+    var index = Number(event.currentTarget.dataset.index);
+    var value = event.detail.value;
+    var data = {};
+    data['reminderItems[' + index + '].enabled'] = value;
+    this.setData(data);
+  },
+
+  onToggleTimeline: function (event) {
+    var key = event.currentTarget.dataset.key;
     this.setData({
-      [`reminderItems[${index}].enabled`]: value
+      expanded: this.data.expanded === key ? '' : key
     });
   },
-  saveSettings() {
+
+  saveSettings: function () {
     wx.showToast({
       title: '设置已保存',
       icon: 'success'
     });
+  },
+
+  buyChronicPackage: function () {
+    wx.navigateTo({ url: '/pages/member/pay/index?planId=chronic_pack&planName=慢病长期随访包&price=39.9' });
   }
 });

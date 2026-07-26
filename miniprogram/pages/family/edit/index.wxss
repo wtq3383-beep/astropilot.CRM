@@ -1,0 +1,156 @@
+/* ============================================================
+   编辑成员页 — 康档管家
+   ============================================================ */
+
+.edit-page {
+  min-height: 100vh;
+  padding: 28rpx 28rpx 180rpx;
+  box-sizing: border-box;
+  background: #f5f7fc;
+  color: #173252;
+  font-family: "PingFang SC", -apple-system, "Helvetica Neue", sans-serif;
+}
+
+/* ---- 卡片标题 ---- */
+.card-title {
+  display: block;
+  color: #173252;
+  font-size: 30rpx;
+  font-weight: 800;
+  line-height: 38rpx;
+}
+
+/* ---- 模块1：头像+姓名 ---- */
+.basic-row {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+}
+
+.avatar-box {
+  position: relative;
+  width: 104rpx;
+  height: 104rpx;
+  border: 2rpx dashed #b9c8dc;
+  border-radius: 52rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f9ff;
+  flex: 0 0 104rpx;
+  box-sizing: border-box;
+}
+
+.avatar-img {
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 52rpx;
+}
+
+.avatar-placeholder {
+  font-size: 42rpx;
+}
+
+.avatar-plus {
+  position: absolute;
+  right: -4rpx;
+  bottom: -4rpx;
+  width: 38rpx;
+  height: 38rpx;
+  border: 4rpx solid #ffffff;
+  border-radius: 23rpx;
+  background: #0f4088;
+  color: #ffffff;
+  text-align: center;
+  line-height: 36rpx;
+  font-size: 26rpx;
+  font-weight: 800;
+  box-sizing: border-box;
+}
+
+.name-input {
+  margin-left: 22rpx;
+  flex: 1;
+}
+
+.placeholder {
+  color: #9aa8b6;
+}
+
+/* ---- 双栏布局 ---- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+  margin-top: 22rpx;
+}
+
+/* ---- 选择器下拉箭头 ---- */
+.picker-drop {
+  color: #8fa1b4;
+  font-size: 22rpx;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+
+/* ---- 模块3/4：section标题行 ---- */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.selected-count {
+  min-width: 116rpx;
+  height: 44rpx;
+  padding: 0 16rpx;
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff6e8;
+  color: #b96d02;
+  font-size: 23rpx;
+  line-height: 30rpx;
+  font-weight: 700;
+  box-sizing: border-box;
+}
+
+/* ---- 标签网格 ---- */
+.tag-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 22rpx;
+}
+
+.select-tag {
+  min-height: 58rpx;
+  padding: 12rpx 24rpx;
+  border: 1rpx solid #d3dce8;
+  border-radius: 18rpx;
+  background: #ffffff;
+  color: #4d6176;
+  font-size: 25rpx;
+  line-height: 32rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.select-tag-active {
+  border-color: #0f4088;
+  background: #eaf4ff;
+  color: #0f4088;
+  font-weight: 800;
+}
+
+.select-tag-dashed {
+  border-style: dashed;
+  color: #6f8499;
+  font-weight: 600;
+}
+
+/* ---- 过敏卡片底边距 ---- */
+.allergy-card {
+  margin-bottom: 18rpx;
+}

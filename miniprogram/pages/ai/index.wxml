@@ -1,0 +1,33 @@
+<view class="ai-page">
+  <view class="page-body">
+    <view class="hero">
+      <view class="ai-badge">AI</view>
+      <text class="hero-title">AI 健康助手</text>
+      <text class="hero-desc">基于体检数据，智能分析健康趋势与风险</text>
+    </view>
+
+    <view class="chat-card">
+      <view class="chat-placeholder">
+        <text class="chat-icon">AI</text>
+        <text class="chat-title">有什么健康问题可以问我</text>
+        <text class="chat-desc">AI 基于您的体检报告数据，提供个性化解读和建议</text>
+      </view>
+
+      <view class="quick-asks">
+        <view class="ask-chip" bindtap="onAsk" data-q="我的体检报告有哪些异常指标？">
+          <text class="ask-chip-text">我的体检报告有哪些异常指标？</text>
+        </view>
+        <view class="ask-chip" bindtap="onAsk" data-q="最近一次体检相比去年有什么变化？">
+          <text class="ask-chip-text">最近一次体检相比去年有什么变化？</text>
+        </view>
+        <view class="ask-chip" bindtap="onAsk" data-q="如何改善空腹血糖指标？">
+          <text class="ask-chip-text">如何改善空腹血糖指标？</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="disclaimer-card">
+      <text class="disclaimer-text">AI 分析结果仅供参考，不能替代专业医疗诊断。如有健康疑问，请及时就医。</text>
+    </view>
+  </view>
+</view>

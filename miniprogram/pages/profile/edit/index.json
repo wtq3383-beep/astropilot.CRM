@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "tag-select": "/components/tag-select/tag-select"
+  },
+  "navigationBarTitleText": "编辑个人资料"
+}

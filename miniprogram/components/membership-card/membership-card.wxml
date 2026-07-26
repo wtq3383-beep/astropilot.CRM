@@ -1,0 +1,20 @@
+<view class="plan-card {{highlighted ? 'plan-highlighted' : ''}}">
+  <view wx:if="{{plan.badge}}" class="plan-badge">{{plan.badge}}</view>
+  <view class="plan-head">
+    <text class="plan-name">{{plan.name}}</text>
+    <view class="plan-price-row">
+      <text class="plan-price">¥{{plan.price}}</text>
+      <text class="plan-unit">/{{plan.unit}}</text>
+      <text wx:if="{{plan.originalPrice}}" class="plan-original">¥{{plan.originalPrice}}</text>
+    </view>
+  </view>
+  <view class="plan-features">
+    <view wx:for="{{plan.features}}" wx:key="*this" class="plan-feature">
+      <text class="feature-dot">✓</text>
+      <text class="feature-text">{{item}}</text>
+    </view>
+  </view>
+  <view class="plan-btn {{highlighted ? 'plan-btn-primary' : 'plan-btn-outline'}}" bindtap="onSelect">
+    {{highlighted ? '立即开通' : '选择方案'}}
+  </view>
+</view>

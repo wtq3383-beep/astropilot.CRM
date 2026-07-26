@@ -1,0 +1,351 @@
+const dashboardSvc = require('../../services/features/dashboard');
+const reportSvc    = require('../../services/features/report');
+const nav = require('../../utils/navigate');
+
+function getRiskText(level) {
+  if (level === 'high') return '高风险关注';
+  if (level === 'medium') return '中风险跟进';
+  return '低风险稳定';
+}
+
+Page({
+  data: {
+    profileOptions: [],
+    dashboardView: {
+      abnormalCount: 0, needReviewCount: 0, watchCount: 0,
+      betterCount: 0, worseCount: 0,
+      healthSummary: '暂无报告'
+    },
+    statCards: [
+      { key: 'members',   label: '家庭成员数', desc: '当前绑定账户', value: 0 },
+      { key: 'reports',   label: '归档报告数', desc: '历年体检汇总', value: 0 },
+      { key: 'abnormal',  label: '本年异常项', desc: '需重点关注', value: 0 },
+      { key: 'reminders', label: '待处理提醒', desc: '复查与建议', value: 0 }
+    ],
+    remindList: [],
+    lifestyle: null,
+    latestReport: null,
+    medicalNote: '',
+    quickActions: [
+      { key: 'upload',   icon: '📤', title: '上传报告', desc: '拍照/相册/PDF 上传' },
+      { key: 'compare',  icon: '⚖️', title: '报告对比', desc: '跨年指标对比与趋势' },
+      { key: 'reports',  icon: '📋', title: '报告列表', desc: '历年体检记录与OCR' },
+      { key: 'family',   icon: '👨‍👩‍👧', title: '家庭档案', desc: '管理家庭成员与视角' }
+    ],
+    todoList: [],
+    showAiCard: false,
+    rpCheckDate: '—',
+    yearType: 1,
+    curTag: 'sugar',
+    chartData: [],
+    chart: { avg: '--', max: '--', min: '--', cur: '--', change: '--', changeDir: '', risk: '--', unit: '' },
+    loading: true,
+    error: '',
+    riskFocusVisible: false,
+    riskLabel: '',
+    riskClass: '',
+    riskSuggestion: '',
+    guardianRiskClass: 'gc-risk-low',
+    guardianRiskLabel: '低风险'
+  },
+
+  _loadToken: 0,
+  _canvasReady: false,
+
+  onShow() { this.loadData(); },
+
+  onReady() {
+    this._canvasReady = true;
+    if (!this.data.loading && this.data.chartData.length) this.drawChart();
+  },
+
+  onUnload() { this._loadToken = 0; },
+
+  loadData() {
+    const loadToken = Date.now();
+    this._loadToken = loadToken;
+    this.setData({ error: '', loading: true });
+
+    dashboardSvc.getDashboard()
+      .then(dashboard => {
+        if (this._loadToken !== loadToken) return;
+        const view = this.buildView(dashboard);
+        const remindList = (dashboard && dashboard.reminders || []).map((c, i) => ({ id: `r_${i}`, content: c }));
+        const latestReport = this.buildLatest(dashboard, view);
+        const lifestyle = this.buildLifestyle(dashboard);
+        const todoList = (dashboard && dashboard.reminders || []).map((c, i) => ({
+          id: `t_${i}`, content: c, urgent: i === 0
+        }));
+
+        var medicalNote = '本次体检数据显示空腹血糖和尿酸轻度偏高，建议控制饮食糖分摄入并增加运动量，3个月后复查。';
+        var showAiCard = remindList.length > 0;
+        var rpCheckDate = latestReport ? (latestReport.checkDate || '—') : '—';
+
+        const needReview = view.needReviewCount || 0;
+        let riskLabel = '低风险', riskClass = 'low';
+        if (needReview > 1) { riskLabel = '高风险'; riskClass = 'high'; }
+        else if (needReview > 0) { riskLabel = '中风险'; riskClass = 'mid'; }
+        const primaryConcern = remindList.length ? remindList[0].content : '';
+        const riskSuggestion = primaryConcern ? '建议尽快安排复查，关注相关指标变化趋势' : '请上传最新体检报告获取个性化建议';
+        const riskFocusVisible = remindList.length > 0;
+
+        let guardianRiskClass = 'gc-risk-low', guardianRiskLabel = '低风险';
+        if (needReview > 1) { guardianRiskClass = 'gc-risk-high'; guardianRiskLabel = '高风险'; }
+        else if (needReview > 0) { guardianRiskClass = 'gc-risk-mid'; guardianRiskLabel = '中风险'; }
+
+        this.setData({
+          dashboardView: view, remindList, latestReport,
+          lifestyle, todoList,
+          medicalNote, showAiCard, rpCheckDate,
+          riskFocusVisible, riskLabel, riskClass, riskSuggestion,
+          guardianRiskClass, guardianRiskLabel,
+          loading: false, error: ''
+        });
+
+        const profiles = reportSvc.getProfiles();
+        if (this._loadToken !== loadToken) return;
+
+        const activeId = reportSvc.getActiveProfileId();
+        const profileOptions = (profiles || []).map(p => {
+          let checkDateText = '';
+          if (p.latestCheckDate) {
+            const parts = p.latestCheckDate.split('-');
+            if (parts.length === 3) checkDateText = Number(parts[1]) + '月' + Number(parts[2]) + '日';
+          }
+          return {
+            id: p.id, name: p.displayName || p.name,
+            avatar: p.avatar || '', relation: p.relation || '本人',
+            age: p.age || '', isActive: p.id === activeId,
+            latestCheckDate: checkDateText
+          };
+        });
+
+        const statCards = [
+          { key: 'members',   label: '家庭成员数', desc: '当前绑定账户', value: profileOptions.length },
+          { key: 'reports',   label: '归档报告数', desc: '历年体检汇总', value: view.totalReports },
+          { key: 'abnormal',  label: '本年异常项', desc: '需重点关注', value: view.abnormalCount },
+          { key: 'reminders', label: '待处理提醒', desc: '复查与建议', value: view.reminders }
+        ];
+
+        this.setData({ profileOptions, statCards });
+        wx.nextTick(() => this.loadTrend());
+      })
+      .catch(err => {
+        if (this._loadToken !== loadToken) return;
+        this.setData({ loading: false, error: (err && err.message) || '加载失败' });
+      });
+  },
+
+  buildView(d) {
+    const r = d && d.latestReport;
+    const s = d && d.stats || {};
+    const needReview = s.needReviewCount || 0;
+    const watch = s.watchCount || 0;
+    const abnormal = needReview + watch;
+    const score = Math.max(50, 100 - (abnormal * 5));
+
+    let healthSummary = '暂未上传体检报告，请尽快上传以获取健康评分';
+    if (r) {
+      if (needReview === 0 && watch === 0) healthSummary = '整体健康良好，各项指标基本正常';
+      else if (needReview > 0) healthSummary = `整体健康良好，需关注${needReview}项指标`;
+      else healthSummary = '整体健康良好，各项指标基本正常';
+    }
+
+    let summaryText = '请上传最新体检报告获取健康评分';
+    if (score >= 85) summaryText = '各项指标基本正常，继续保持';
+    else if (score >= 70) summaryText = '部分指标需关注，建议定期复查';
+    else summaryText = '存在较多异常指标，建议尽快安排全面复查';
+
+    return {
+      profileName: (d && d.profile && d.profile.name) || '当前成员',
+      healthSummary,
+      totalReports: s.totalReports || 0,
+      abnormalCount: abnormal,
+      needReviewCount: needReview,
+      watchCount: watch,
+      betterCount: s.betterCount || 0,
+      worseCount: r ? (r.worseCount || 0) : 0,
+      reminders: s.reminders || 0,
+      score,
+      summaryText
+    };
+  },
+
+  buildLatest(d, view) {
+    if (!d || !d.latestReport) return null;
+    const r = d.latestReport;
+    return {
+      hospital: r.hospital || '未知机构',
+      checkDate: r.checkDate || '',
+      name: view.profileName,
+      age: (d.profile && d.profile.age) || '--',
+      relation: (d.profile && d.profile.relation) || '本人',
+      riskLevel: r.riskLevel || 'low',
+      riskText: getRiskText(r.riskLevel),
+      abnormalNum: r.abnormalCount || 0,
+      improveNum: r.betterCount || 0,
+      worsenNum: r.worseCount || 0
+    };
+  },
+
+  buildLifestyle(d) {
+    var p = d && d.profile;
+    if (!p) return null;
+    var bmi = p.bmi || '';
+    var height = p.height || '';
+    var weight = p.weight || '';
+    return {
+      smokeText: p.smoking || p.smoke || '未填写',
+      drinkText: p.drinking || p.drink || '未填写',
+      dietText: p.diet || '未填写',
+      sleepText: p.sleepHours || '未填写',
+      bmiText: bmi || '--',
+      heightText: height || '--',
+      weightText: weight || '--',
+      bmiLine: 'BMI ' + (bmi || '--') + ' · 身高 ' + (height || '--') + ' cm · 体重 ' + (weight || '--') + ' kg'
+    };
+  },
+
+  TAG_MAP: { sugar: '空腹血糖', lipid: '总胆固醇', uric: '尿酸' },
+
+  loadTrend() {
+    const indicatorName = this.TAG_MAP[this.data.curTag] || '空腹血糖';
+    const profileId = reportSvc.getActiveProfileId();
+    dashboardSvc.getTrend(profileId, indicatorName).then(data => {
+      if (!data || !data.length) {
+        this.setData({ chartData: [], chart: { avg: '--', max: '--', min: '--', cur: '--', change: '--', changeDir: '', risk: '--', unit: '' } });
+        return;
+      }
+      const vals = data.map(d => parseFloat(d.value)).filter(v => !isNaN(v));
+      if (!vals.length) return;
+      const sum = vals.reduce((s, v) => s + v, 0);
+      const last = data[data.length - 1];
+      const cur = parseFloat(last.value);
+      let change = '--', changeDir = '';
+      if (data.length >= 2) {
+        const prev = parseFloat(data[data.length - 2].value);
+        if (!isNaN(cur) && !isNaN(prev) && prev !== 0) {
+          const pct = Math.round(((cur - prev) / Math.abs(prev)) * 100);
+          change = Math.abs(pct) + '%';
+          changeDir = pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat';
+        }
+      }
+      let risk = '指标正常';
+      if (last.status === 'high') risk = '偏高，建议关注';
+      else if (last.status === 'low') risk = '偏低，建议关注';
+      this.setData({
+        chartData: data,
+        chart: {
+          avg: (sum / vals.length).toFixed(1),
+          max: Math.max(...vals).toFixed(1),
+          min: Math.min(...vals).toFixed(1),
+          cur: cur.toFixed(1),
+          change, changeDir, risk,
+          unit: data[0].unit || ''
+        }
+      }, () => { if (this._canvasReady) this.drawChart(); });
+    }).catch(() => {});
+  },
+
+  drawChart() {
+    const data = this.data.chartData;
+    if (!data || !data.length) return;
+    const query = wx.createSelectorQuery();
+    query.select('#chartCanvas').fields({ node: true, size: true }).exec(res => {
+      if (!res || !res[0] || !res[0].node) return;
+      const canvas = res[0].node;
+      const ctx = canvas.getContext('2d');
+      const { pixelRatio: dpr } = wx.getWindowInfo();
+      const w = res[0].width, h = res[0].height;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.scale(dpr, dpr);
+      const pad = { top: 14, right: 16, bottom: 28, left: 48 };
+      const pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+      const vals = data.map(d => parseFloat(d.value)).filter(v => !isNaN(v));
+      const yMin = Math.floor(Math.min(...vals) * 0.85);
+      const yMax = Math.ceil(Math.max(...vals) * 1.15);
+      const yRange = yMax - yMin || 1;
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = '#E8EDF4'; ctx.lineWidth = 0.5;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (ph / 4) * i;
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
+      }
+      ctx.fillStyle = '#7E8A9A'; ctx.font = '10px sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      for (let i = 0; i <= 4; i++) {
+        const val = yMax - (yRange / 4) * i;
+        ctx.fillText(val.toFixed(1), pad.left - 8, pad.top + (ph / 4) * i);
+      }
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      data.forEach((d, i) => {
+        ctx.fillText(d.year || '', pad.left + (pw / (data.length - 1 || 1)) * i, pad.top + ph + 8);
+      });
+      const pts = data.map((d, i) => ({
+        x: pad.left + (pw / (data.length - 1 || 1)) * i,
+        y: pad.top + ph - ((parseFloat(d.value) - yMin) / yRange) * ph
+      }));
+      var lastStatus = (data[data.length - 1] && data[data.length - 1].status) || 'normal';
+      var lineColor = '#0f3a78';
+      var gradAlpha1 = 'rgba(15,58,120,0.14)';
+      var gradAlpha2 = 'rgba(15,58,120,0.01)';
+      if (lastStatus === 'high') { lineColor = '#e67e22'; gradAlpha1 = 'rgba(230,126,34,0.14)'; gradAlpha2 = 'rgba(230,126,34,0.01)'; }
+      else if (lastStatus === 'low') { lineColor = '#1e8449'; gradAlpha1 = 'rgba(30,132,73,0.14)'; gradAlpha2 = 'rgba(30,132,73,0.01)'; }
+
+      var grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + ph);
+      grad.addColorStop(0, gradAlpha1);
+      grad.addColorStop(1, gradAlpha2);
+      ctx.beginPath(); ctx.moveTo(pts[0].x, pad.top + ph);
+      pts.forEach(function (p) { ctx.lineTo(p.x, p.y); });
+      ctx.lineTo(pts[pts.length - 1].x, pad.top + ph); ctx.closePath();
+      ctx.fillStyle = grad; ctx.fill();
+      ctx.beginPath(); ctx.strokeStyle = lineColor; ctx.lineWidth = 2; ctx.lineJoin = 'round';
+      pts.forEach(function (p, i) { i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y); });
+      ctx.stroke();
+      pts.forEach(function (p) {
+        ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 2 * Math.PI);
+        ctx.fillStyle = '#fff'; ctx.fill();
+        ctx.strokeStyle = lineColor; ctx.lineWidth = 2; ctx.stroke();
+      });
+    });
+  },
+
+  changeTag(e) {
+    const t = e.currentTarget.dataset.t;
+    if (t === this.data.curTag) return;
+    this.setData({ curTag: t }, () => this.loadTrend());
+  },
+
+  setYear(e) {
+    const y = Number(e.currentTarget.dataset.y);
+    if (y === this.data.yearType) return;
+    this.setData({ yearType: y }, () => this.loadTrend());
+  },
+
+  onAvatarError() {},
+
+  onProfileChange(e) {
+    const id = e.currentTarget.dataset.id;
+    if (!id) return;
+    reportSvc.setActiveProfileId(id);
+    this.loadData();
+  },
+
+  onQuickActionTap(e) {
+    const key = e.currentTarget.dataset.key;
+    if (key === 'upload') nav.to('/pages/upload/index');
+    else if (key === 'compare') nav.to('/pages/trend/index?name=空腹血糖');
+    else if (key === 'reports') nav.switch('/pages/reports/index');
+    else if (key === 'family') nav.switch('/pages/family/index');
+  },
+
+  onGoAddProfile() { nav.to('/pages/profile-detail/index'); },
+
+  viewReport() {
+    const id = this.data.latestReport && this.data.latestReport.id;
+    if (!id) { wx.showToast({ title: '暂无报告详情', icon: 'none' }); return; }
+    nav.to(`/pages/report-detail/index?id=${id}`);
+  },
+
+  goAnalysis() { nav.to('/pages/analysis/index?mode=review'); },
+  goWatch()    { nav.to('/pages/analysis/index?mode=watch'); }
+});

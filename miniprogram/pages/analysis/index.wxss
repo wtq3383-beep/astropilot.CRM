@@ -1,28 +1,125 @@
+.analysis-page {
+  min-height: 100vh;
+  padding: 22rpx 28rpx 44rpx;
+  box-sizing: border-box;
+  background: #f4f6fb;
+  color: #172331;
+  font-family: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+.state-card,
+.analysis-hero,
+.stat-card,
+.analysis-list-card {
+  background: #ffffff;
+  border-radius: 22rpx;
+  box-shadow: 0 6rpx 22rpx rgba(15, 64, 136, 0.045);
+}
+
+.state-card {
+  padding: 70rpx 28rpx;
+  text-align: center;
+  color: #738196;
+  font-size: 27rpx;
+}
+
+.compact {
+  padding: 36rpx 28rpx;
+}
+
+.analysis-hero {
+  padding: 28rpx 24rpx;
+}
+
 .year-switcher {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20rpx;
+  margin-bottom: 22rpx;
+}
+
+.year-label {
+  color: #738196;
+  font-size: 24rpx;
 }
 
 .year-value {
-  padding: 12rpx 20rpx;
-  border-radius: 999rpx;
-  background: rgba(255, 255, 255, 0.72);
-  color: #1e5b4f;
-  font-weight: 700;
+  padding: 10rpx 18rpx;
+  border-radius: 18rpx;
+  background: #edf5ff;
+  color: #0f4a86;
+  font-size: 24rpx;
+  font-weight: 900;
 }
 
-.analysis-stat-grid {
+.hero-title {
+  display: block;
+  color: #172331;
+  font-size: 34rpx;
+  line-height: 44rpx;
+  font-weight: 900;
+}
+
+.hero-desc {
+  display: block;
+  margin-top: 10rpx;
+  color: #4c5a6b;
+  font-size: 25rpx;
+  line-height: 38rpx;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14rpx;
   margin-top: 24rpx;
 }
 
-.analysis-stat-card {
-  background: rgba(255, 255, 255, 0.72);
+.stat-card {
+  padding: 22rpx 20rpx;
+  box-shadow: none;
+  background: #f8fafc;
+}
+
+.stat-label {
+  display: block;
+  color: #738196;
+  font-size: 23rpx;
+  line-height: 32rpx;
+}
+
+.stat-value {
+  display: block;
+  margin-top: 8rpx;
+  color: #0f4a86;
+  font-size: 38rpx;
+  line-height: 46rpx;
+  font-weight: 900;
+}
+
+.stat-good {
+  color: #1f9b54;
+}
+
+.stat-bad {
+  color: #d9473f;
+}
+
+.stat-alert {
+  color: #e79617;
+}
+
+.section-title {
+  display: block;
+  margin: 30rpx 0 16rpx 4rpx;
+  color: #172331;
+  font-size: 29rpx;
+  line-height: 38rpx;
+  font-weight: 900;
 }
 
 .analysis-list-card {
-  padding: 24rpx 28rpx;
+  padding: 20rpx 24rpx;
 }
 
 .analysis-list-row {
@@ -30,29 +127,35 @@
   align-items: flex-start;
   gap: 14rpx;
   padding: 12rpx 0;
-  line-height: 1.7;
 }
 
 .analysis-bullet {
-  width: 14rpx;
-  height: 14rpx;
-  margin-top: 12rpx;
-  border-radius: 999rpx;
+  width: 12rpx;
+  height: 12rpx;
+  margin-top: 13rpx;
+  border-radius: 50%;
   flex-shrink: 0;
 }
 
 .analysis-bullet-good {
-  background: #1b6a49;
+  background: #1f9b54;
 }
 
 .analysis-bullet-bad {
-  background: #aa342d;
+  background: #d9473f;
 }
 
 .analysis-bullet-alert {
-  background: #c17800;
+  background: #e79617;
 }
 
 .analysis-bullet-note {
-  background: #1f5f52;
+  background: #0f4a86;
+}
+
+.analysis-row-text {
+  flex: 1;
+  color: #4c5a6b;
+  font-size: 25rpx;
+  line-height: 38rpx;
 }

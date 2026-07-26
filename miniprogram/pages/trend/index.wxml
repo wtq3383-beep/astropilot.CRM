@@ -1,37 +1,71 @@
-<view class="page">
-  <view class="card empty" wx:if="{{loading}}">加载中...</view>
-  <view class="card empty" wx:elif="{{error}}">{{error}}</view>
-  <block wx:else>
-  <view class="hero-card">
-    <view class="hero-title">{{indicatorName}}趋势</view>
-    <view class="muted hero-desc">首版使用时间轴卡片展示，后续可直接替换为 ECharts 折线图。</view>
-    <view class="trend-highlight" wx:if="{{latestPoint}}">
-      <view class="label">最近一次结果</view>
-      <view class="trend-highlight-value">{{latestPoint.value}} {{latestPoint.unit}}</view>
-      <view class="tag trend-status {{latestPoint.status === 'high' || latestPoint.status === 'low' ? 'risk-high' : 'risk-low'}}">
-        {{latestPoint.status === 'high' ? '偏高' : latestPoint.status === 'low' ? '偏低' : '正常'}}
-      </view>
-    </view>
+<view class="trend-page">
+  <view class="state-card" wx:if="{{loading}}">
+    <view class="state-icon">趋</view>
+    <view class="state-title">趋势数据加载中</view>
+    <view class="state-desc">正在整理历年指标变化</view>
   </view>
 
-  <view class="section-title page-block-margin">历年变化</view>
-  <view class="list-gap" wx:if="{{trend.length}}">
-    <view class="card trend-card" wx:for="{{trend}}" wx:key="year">
-      <view class="row trend-row">
-        <view>
-          <view class="card-title">{{item.year}} 年</view>
-          <view class="muted card-subtitle">{{item.trend}}</view>
-        </view>
-        <view class="trend-value-box">
-          <view class="trend-value">{{item.value}}</view>
-          <view class="muted">{{item.unit}}</view>
+  <view class="state-card" wx:elif="{{error}}">
+    <view class="state-icon state-icon-warn">!</view>
+    <view class="state-title">{{error}}</view>
+    <view class="state-desc">请稍后返回页面重试</view>
+  </view>
+
+  <block wx:else>
+    <view class="trend-hero">
+      <view class="hero-top">
+        <view class="hero-icon">趋</view>
+        <view class="hero-copy">
+          <view class="hero-title">{{indicatorName}}趋势</view>
+          <view class="hero-desc">按体检年份追踪指标变化，帮助判断是否持续偏离参考范围。</view>
         </view>
       </view>
-      <view class="trend-line-wrap" wx:if="{{index !== trend.length - 1}}">
-        <view class="trend-line"></view>
+
+      <view class="trend-highlight" wx:if="{{latestPoint}}">
+        <view class="highlight-label">最近一次结果</view>
+        <view class="highlight-main">
+          <text class="highlight-value">{{latestPoint.value}}</text>
+          <text class="highlight-unit">{{latestPoint.unit}}</text>
+        </view>
+        <view class="metric-status {{latestPoint.status === 'high' || latestPoint.status === 'low' ? 'metric-status-risk' : 'metric-status-normal'}}">
+          {{latestPoint.status === 'high' ? '偏高' : latestPoint.status === 'low' ? '偏低' : '正常'}}
+        </view>
       </view>
     </view>
-  </view>
-  <view class="card empty" wx:else>暂无可展示的趋势数据。</view>
+
+    <view class="section-head">
+      <view class="section-title">历年变化</view>
+      <view class="section-count">{{trend.length}}条记录</view>
+    </view>
+
+    <view class="timeline-list" wx:if="{{trend.length}}">
+      <view class="trend-card" wx:for="{{trend}}" wx:key="year">
+        <view class="year-dot"></view>
+        <view class="trend-card-main">
+          <view class="trend-row">
+            <view class="trend-copy">
+              <view class="trend-year">{{item.year}}年</view>
+              <view class="trend-desc">{{item.trend}}</view>
+            </view>
+            <view class="trend-value-box">
+              <view class="trend-value">{{item.value}}</view>
+              <view class="trend-unit">{{item.unit}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="state-card" wx:else>
+      <view class="state-icon">空</view>
+      <view class="state-title">暂无趋势数据</view>
+      <view class="state-desc">上传更多历史报告后会自动生成变化记录</view>
+    </view>
+
+    <view wx:if="{{!hasAdvancedTrend}}" class="state-card">
+      <view class="state-title">解锁长期趋势分析</view>
+      <view class="state-desc">获得多指标关联、年度变化结论和异常趋势预警。</view>
+      <view class="submit-btn" bindtap="buyTrendPackage" hover-class="kd-hover">¥12.9 立即解锁</view>
+    </view>
   </block>
 </view>

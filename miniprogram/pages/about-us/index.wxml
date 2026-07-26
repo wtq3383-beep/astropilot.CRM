@@ -1,3 +1,4 @@
+<custom-navbar title="康档管家" showBack="{{true}}" />
 <view class="page">
   <view class="hero-card">
     <view class="hero-title">关于我们</view>

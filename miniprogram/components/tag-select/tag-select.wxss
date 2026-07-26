@@ -1,0 +1,37 @@
+.tag-select-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.tag-chip {
+  min-height: 58rpx;
+  padding: 12rpx 24rpx;
+  border: 1rpx solid #d3dce8;
+  border-radius: 18rpx;
+  background: #ffffff;
+  color: #4d6176;
+  font-size: 25rpx;
+  line-height: 32rpx;
+  text-align: center;
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+.tag-chip-active {
+  border-color: #0f4088;
+  background: #eaf4ff;
+  color: #0f4088;
+  font-weight: 800;
+}
+
+.tag-chip-dashed {
+  border-style: dashed;
+  color: #6f8499;
+  font-weight: 600;
+}
+
+.tag-chip-press {
+  opacity: 0.7;
+  transform: scale(0.97);
+}

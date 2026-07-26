@@ -1,0 +1,163 @@
+.report-page {
+  min-height: 100vh;
+  background: #f4f6fb;
+}
+
+.page-body {
+  padding: 24rpx 28rpx 48rpx;
+  box-sizing: border-box;
+}
+
+.hero {
+  padding: 12rpx 0 20rpx;
+}
+
+.hero-title {
+  display: block;
+  color: #172331;
+  font-size: 40rpx;
+  line-height: 52rpx;
+  font-weight: 900;
+}
+
+.hero-desc {
+  display: block;
+  margin-top: 8rpx;
+  color: #7b8794;
+  font-size: 25rpx;
+}
+
+.empty-card {
+  margin-top: 24rpx;
+  padding: 64rpx 34rpx 52rpx;
+  background: #ffffff;
+  border-radius: 28rpx;
+  box-shadow: 0 6rpx 24rpx rgba(15, 64, 136, 0.04);
+  text-align: center;
+}
+
+.empty-icon {
+  display: block;
+  font-size: 48rpx;
+  margin-bottom: 16rpx;
+}
+
+.empty-title {
+  display: block;
+  color: #172331;
+  font-size: 32rpx;
+  font-weight: 900;
+  margin-bottom: 10rpx;
+}
+
+.empty-desc {
+  display: block;
+  color: #7b8794;
+  font-size: 25rpx;
+  line-height: 38rpx;
+  margin-bottom: 28rpx;
+}
+
+.empty-btn {
+  width: 260rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  border-radius: 20rpx;
+  background: #0f4a86;
+  color: #ffffff;
+  font-size: 26rpx;
+  font-weight: 700;
+  border: 0;
+  margin: 0 auto;
+}
+
+.report-card {
+  margin-bottom: 18rpx;
+  padding: 28rpx 26rpx;
+  background: #ffffff;
+  border-radius: 28rpx;
+  box-shadow: 0 6rpx 24rpx rgba(15, 64, 136, 0.04);
+}
+
+.card-hover {
+  opacity: 0.84;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+}
+
+.hospital {
+  color: #172331;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.date {
+  color: #7b8794;
+  font-size: 24rpx;
+}
+
+.card-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 18rpx 0;
+  border-top: 1rpx solid #f0f2f6;
+  border-bottom: 1rpx solid #f0f2f6;
+  margin-bottom: 16rpx;
+}
+
+.card-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-stat-num {
+  font-size: 30rpx;
+  font-weight: 900;
+  color: #172331;
+}
+
+.card-stat-danger {
+  color: #d9473f;
+}
+
+.card-stat-label {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: #7b8794;
+}
+
+.risk-tag {
+  padding: 6rpx 16rpx;
+  border-radius: 22rpx;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.risk-low {
+  background: #eaf8ef;
+  color: #1f9b54;
+}
+
+.risk-medium {
+  background: #fff8e8;
+  color: #e79617;
+}
+
+.risk-high {
+  background: #ffeceb;
+  color: #d9473f;
+}
+
+.summary {
+  display: block;
+  color: #5a6575;
+  font-size: 24rpx;
+  line-height: 36rpx;
+}

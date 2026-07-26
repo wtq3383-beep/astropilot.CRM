@@ -17,9 +17,11 @@ Page({
     loading: true,
     error: ''
   },
+
   onShow() {
     this.loadYearsAndAnalysis();
   },
+
   loadYearsAndAnalysis() {
     this.setData({
       loading: true,
@@ -50,6 +52,7 @@ Page({
       });
     });
   },
+
   loadAnalysis(year) {
     return reportService.getYearlyAnalysis(Number(year)).then((result) => {
       this.setData({
@@ -71,6 +74,7 @@ Page({
       });
     });
   },
+
   onYearChange(event) {
     const selectedYear = this.data.years[event.detail.value];
     this.setData({

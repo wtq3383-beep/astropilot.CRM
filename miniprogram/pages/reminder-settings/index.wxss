@@ -1,1 +1,26 @@
+.timeline-box {
+  margin: 0 24rpx 20rpx 92rpx;
+  padding: 18rpx;
+  border-radius: 16rpx;
+  background: #f5f7fc;
+  display: flex;
+  flex-direction: column;
+}
 
+.timeline-text {
+  color: #526a86;
+  font-size: 23rpx;
+  line-height: 34rpx;
+}
+
+.save-reminder {
+  margin-top: 28rpx;
+}
+
+.chronic-upsell {
+  margin-bottom: 20rpx;
+}
+
+.chronic-buy {
+  margin-top: 18rpx;
+}

@@ -1,70 +1,71 @@
-<view class="page">
-  <view class="card empty" wx:if="{{loading}}">加载中...</view>
-  <view class="card empty" wx:elif="{{error}}">{{error}}</view>
-  <view class="card empty" wx:elif="{{!report}}">当前成员暂无年度分析数据。</view>
+<view class="analysis-page">
+  <view class="state-card" wx:if="{{loading}}">加载中...</view>
+  <view class="state-card" wx:elif="{{error}}">{{error}}</view>
+  <view class="state-card" wx:elif="{{!report}}">当前成员暂无年度分析数据。</view>
+
   <block wx:elif="{{report}}">
-  <view class="hero-card">
-    <view class="year-switcher">
-      <view class="muted">分析年度</view>
-      <picker range="{{years}}" value="{{yearIndex}}" bindchange="onYearChange">
-        <view class="year-value">{{selectedYear}} 年</view>
-      </picker>
-    </view>
-    <view class="hero-title">{{report.year}} 年度健康分析</view>
-    <view class="muted hero-desc">{{report.summary}}</view>
-    <view class="grid-2 analysis-stat-grid">
-      <view class="card analysis-stat-card">
-        <view class="label">改善指标</view>
-        <view class="value">{{stats.betterCount}}</view>
+    <view class="analysis-hero">
+      <view class="year-switcher">
+        <text class="year-label">分析年度</text>
+        <picker range="{{years}}" value="{{yearIndex}}" bindchange="onYearChange">
+          <view class="year-value">{{selectedYear}} 年</view>
+        </picker>
       </view>
-      <view class="card analysis-stat-card">
-        <view class="label">恶化指标</view>
-        <view class="value">{{stats.worseCount}}</view>
+      <text class="hero-title">{{report.year}} 年度健康分析</text>
+      <text class="hero-desc">{{report.summary}}</text>
+      <view class="stat-grid">
+        <view class="stat-card">
+          <text class="stat-label">改善指标</text>
+          <text class="stat-value stat-good">{{stats.betterCount}}</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-label">恶化指标</text>
+          <text class="stat-value stat-bad">{{stats.worseCount}}</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-label">持续异常</text>
+          <text class="stat-value stat-alert">{{stats.persistentCount}}</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-label">整体风险</text>
+          <text class="stat-value">{{stats.riskLevel === 'high' ? '高' : stats.riskLevel === 'medium' ? '中' : '低'}}</text>
+        </view>
       </view>
-      <view class="card analysis-stat-card">
-        <view class="label">持续异常</view>
-        <view class="value">{{stats.persistentCount}}</view>
+    </view>
+
+    <text class="section-title">变好指标</text>
+    <view class="analysis-list-card" wx:if="{{groups.better.length}}">
+      <view wx:for="{{groups.better}}" wx:key="name" class="analysis-list-row">
+        <text class="analysis-bullet analysis-bullet-good"></text>
+        <text class="analysis-row-text">{{item.name}}：{{item.trend}}</text>
       </view>
-      <view class="card analysis-stat-card">
-        <view class="label">整体风险</view>
-        <view class="value">{{stats.riskLevel === 'high' ? '高' : stats.riskLevel === 'medium' ? '中' : '低'}}</view>
+    </view>
+    <view class="state-card compact" wx:else>本次暂无明显改善项。</view>
+
+    <text class="section-title">变坏指标</text>
+    <view class="analysis-list-card" wx:if="{{groups.worse.length}}">
+      <view wx:for="{{groups.worse}}" wx:key="name" class="analysis-list-row">
+        <text class="analysis-bullet analysis-bullet-bad"></text>
+        <text class="analysis-row-text">{{item.name}}：{{item.trend}}</text>
       </view>
     </view>
-  </view>
+    <view class="state-card compact" wx:else>本次暂无明显恶化项。</view>
 
-  <view class="section-title page-block-margin">变好指标</view>
-  <view class="card analysis-list-card" wx:if="{{groups.better.length}}">
-    <view wx:for="{{groups.better}}" wx:key="name" class="analysis-list-row">
-      <text class="analysis-bullet analysis-bullet-good"></text>
-      <text>{{item.name}}：{{item.trend}}</text>
+    <text class="section-title">持续异常</text>
+    <view class="analysis-list-card" wx:if="{{groups.persistent.length}}">
+      <view wx:for="{{groups.persistent}}" wx:key="name" class="analysis-list-row">
+        <text class="analysis-bullet analysis-bullet-alert"></text>
+        <text class="analysis-row-text">{{item.name}}：建议关注并安排复查</text>
+      </view>
     </view>
-  </view>
-  <view class="card empty" wx:else>本次暂无明显改善项。</view>
+    <view class="state-card compact" wx:else>暂无持续异常项。</view>
 
-  <view class="section-title page-block-margin">变坏指标</view>
-  <view class="card analysis-list-card" wx:if="{{groups.worse.length}}">
-    <view wx:for="{{groups.worse}}" wx:key="name" class="analysis-list-row">
-      <text class="analysis-bullet analysis-bullet-bad"></text>
-      <text>{{item.name}}：{{item.trend}}</text>
+    <text class="section-title">年度建议</text>
+    <view class="analysis-list-card" wx:if="{{suggestions.length}}">
+      <view wx:for="{{suggestions}}" wx:key="*this" class="analysis-list-row">
+        <text class="analysis-bullet analysis-bullet-note"></text>
+        <text class="analysis-row-text">{{item}}</text>
+      </view>
     </view>
-  </view>
-  <view class="card empty" wx:else>本次暂无明显恶化项。</view>
-
-  <view class="section-title page-block-margin">持续异常</view>
-  <view class="card analysis-list-card" wx:if="{{groups.persistent.length}}">
-    <view wx:for="{{groups.persistent}}" wx:key="name" class="analysis-list-row">
-      <text class="analysis-bullet analysis-bullet-alert"></text>
-      <text>{{item.name}}：建议关注并安排复查</text>
-    </view>
-  </view>
-  <view class="card empty" wx:else>暂无持续异常项。</view>
-
-  <view class="section-title page-block-margin">年度建议</view>
-  <view class="card analysis-list-card" wx:if="{{suggestions.length}}">
-    <view wx:for="{{suggestions}}" wx:key="*this" class="analysis-list-row">
-      <text class="analysis-bullet analysis-bullet-note"></text>
-      <text>{{item}}</text>
-    </view>
-  </view>
   </block>
 </view>

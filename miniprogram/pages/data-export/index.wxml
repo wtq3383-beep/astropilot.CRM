@@ -1,16 +1,115 @@
-<view class="page">
-  <view class="hero-card">
-    <view style="font-size: 42rpx; font-weight: 700;">数据导出</view>
-    <view class="muted" style="margin-top: 8rpx;">按成员导出健康摘要和结构化指标数据，用于归档、复盘或线下就诊携带。</view>
+<view class="kd-page export-page">
+  <!-- ====== 标题区 ====== -->
+  <view class="export-hero">
+    <text class="export-title">数据导出</text>
+    <text class="export-desc">按成员导出健康摘要和结构化指标数据，用于归档、复盘或线下就诊携带。</text>
   </view>
 
-  <view class="list-gap" style="margin-top: 28rpx;">
-    <view class="card" wx:for="{{exportItems}}" wx:key="title">
-      <view style="font-size: 32rpx; font-weight: 700;">{{item.title}}</view>
-      <view class="muted" style="margin-top: 8rpx; line-height: 1.6;">{{item.desc}}</view>
-      <button class="btn-secondary" style="margin-top: 24rpx;" data-title="{{item.title}}" bindtap="exportFile">立即导出</button>
+  <view wx:if="{{members.length === 0}}" class="kd-empty kd-gap">
+    <text class="kd-empty-title">暂无可导出的健康档案</text>
+    <text class="kd-empty-desc">请先建立家庭成员档案并上传体检报告，之后即可生成摘要与指标明细。</text>
+  </view>
+
+  <!-- ====== 成员选择 + 批量导出 ====== -->
+  <view wx:if="{{members.length > 0}}" class="member-bar">
+    <view class="member-picker-wrap">
+      <member-picker
+        members="{{members}}"
+        selectedId="{{selectedMemberId}}"
+        bind:change="onMemberChange"
+      />
+    </view>
+    <view wx:if="{{canBatchExport}}" class="batch-btn" bindtap="onBatchExport" hover-class="kd-hover">
+      <text>全家批量导出</text>
     </view>
   </view>
 
-  <view class="card empty">导出内容仅供健康管理参考，不作为诊断依据。</view>
+  <view wx:if="{{members.length > 0}}" class="quota-card kd-card kd-card-pad kd-gap">
+    <view>
+      <text class="quota-label">导出额度</text>
+      <text class="quota-value">{{quotaText}}</text>
+    </view>
+    <text class="quota-note">每月自动重置</text>
+  </view>
+
+  <!-- ====== 卡片1：年度健康摘要 PDF ====== -->
+  <view wx:if="{{members.length > 0}}" class="export-card kd-card kd-card-pad kd-gap">
+    <text class="card-heading">年度健康摘要 PDF</text>
+    <text class="card-desc">导出当前成员的年度体检摘要、异常项与趋势结论</text>
+
+    <view wx:if="{{!hasReportData}}" class="empty-hint">
+      <text class="empty-hint-text">暂无该成员体检数据，请先上传识别报告</text>
+    </view>
+
+    <view wx:else class="card-footer">
+      <view wx:if="{{canExportPDF}}" class="btn-export {{exporting ? 'btn-disabled-state' : ''}}" bindtap="onExportPDF" hover-class="kd-press">
+        立即导出{{pdfRemaining === Infinity ? '' : '（剩余' + pdfRemaining + '次）'}}
+      </view>
+      <view wx:else class="btn-disabled" bindtap="onShowUpgrade" hover-class="kd-press">
+        导出次数已用完 · 升级会员解锁
+      </view>
+    </view>
+  </view>
+
+  <!-- ====== 卡片2：指标明细 Excel ====== -->
+  <view wx:if="{{members.length > 0}}" class="export-card kd-card kd-card-pad kd-gap">
+    <text class="card-heading">指标明细 Excel</text>
+    <text class="card-desc">导出结构化指标原始数据，便于进一步分析和备份</text>
+
+    <view wx:if="{{!hasReportData}}" class="empty-hint">
+      <text class="empty-hint-text">暂无该成员体检数据，请先上传识别报告</text>
+    </view>
+
+    <view wx:else class="card-footer">
+      <view wx:if="{{canExportExcel}}" class="btn-export {{exporting ? 'btn-disabled-state' : ''}}" bindtap="onExportExcel" hover-class="kd-press">
+        立即导出
+      </view>
+      <view wx:else class="btn-disabled" bindtap="onShowUpgrade">
+        Excel 导出为会员专属 · 升级解锁
+      </view>
+    </view>
+  </view>
+
+  <!-- ====== 历史导出记录 ====== -->
+  <view wx:if="{{members.length > 0}}" class="kd-gap">
+    <text class="kd-section-title">导出记录</text>
+    <view wx:if="{{history.length > 0}}" class="kd-list-card">
+      <view wx:for="{{history}}" wx:key="id" class="kd-list-row" hover-class="kd-press">
+        <view class="kd-list-icon" style="background:{{item.type === 'pdf' ? '#fff8e8' : '#eaf8ef'}};color:{{item.type === 'pdf' ? '#c47d0e' : '#1f9b54'}};">
+          {{item.type === 'pdf' ? 'PDF' : 'XLS'}}
+        </view>
+        <view class="kd-list-main">
+          <text class="kd-list-title">{{item.title}}</text>
+          <text class="kd-list-desc">{{item.memberName}} · {{item.timeText}}</text>
+        </view>
+        <text class="kd-caption">{{item.size}}</text>
+      </view>
+    </view>
+    <view wx:else class="history-empty kd-card kd-card-pad">
+      <text class="history-empty-title">暂无导出记录</text>
+      <text class="history-empty-desc">成功生成的 PDF 和 Excel 会保留在这里。</text>
+    </view>
+  </view>
+
+  <!-- ====== 合规提示 ====== -->
+  <view class="compliance-text">
+    <text class="compliance-copy">导出内容仅供健康管理参考，不作为诊断依据。</text>
+  </view>
+
+  <!-- ====== 会员升级弹窗 ====== -->
+  <upgrade-modal
+    visible="{{showUpgrade}}"
+    title="导出功能需要会员权限"
+    desc="免费版每月PDF导出2次、不含Excel。升级会员解锁全部导出功能。"
+    bind:close="onCloseUpgrade"
+    bind:upgrade="onCloseUpgrade"
+  />
+
+  <view wx:if="{{exporting}}" class="export-loading" catchtouchmove="noop">
+    <view class="export-loading-card">
+      <view class="export-spinner"></view>
+      <text class="export-loading-title">{{exportingText}}</text>
+      <text class="export-loading-desc">正在整理体检数据，请稍候</text>
+    </view>
+  </view>
 </view>

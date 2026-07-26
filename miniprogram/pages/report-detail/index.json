@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "报告详情"
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "报告详情",
+  "navigationBarBackgroundColor": "#0f4088",
+  "navigationBarTextStyle": "white"
 }

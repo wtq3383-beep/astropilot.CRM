@@ -1,3 +1,7 @@
 {
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "隐私与安全",
+  "navigationBarBackgroundColor": "#0f4088",
+  "navigationBarTextStyle": "white",
   "usingComponents": {}
 }

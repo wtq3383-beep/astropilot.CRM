@@ -1,0 +1,71 @@
+.action-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1800;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(9, 29, 54, 0.42);
+}
+
+.action-sheet {
+  width: 100%;
+  padding: 0 28rpx calc(24rpx + env(safe-area-inset-bottom));
+  border-radius: 28rpx 28rpx 0 0;
+  background: #f5f7fc;
+  box-sizing: border-box;
+}
+
+.action-head {
+  height: 94rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.action-title {
+  color: #173252;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.action-close {
+  width: 52rpx;
+  height: 52rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7c8ca0;
+  font-size: 36rpx;
+}
+
+.action-row,
+.action-cancel {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #173252;
+  font-size: 28rpx;
+  font-weight: 700;
+  border-bottom: 1rpx solid #e5ebf3;
+}
+
+.action-row:first-of-type {
+  border-radius: 16rpx 16rpx 0 0;
+}
+
+.action-danger {
+  color: #d9473f;
+}
+
+.action-cancel {
+  margin-top: 16rpx;
+  border: 0;
+  border-radius: 16rpx;
+}
+
+.action-press {
+  opacity: 0.72;
+  background: #edf1f6;
+}

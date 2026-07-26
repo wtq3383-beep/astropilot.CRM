@@ -1,0 +1,129 @@
+.member-badge {
+  display: inline-block;
+  margin-top: 10rpx;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.badge-free {
+  background: #f0f3f7;
+  color: #6d7f95;
+}
+
+.badge-vip {
+  background: #fff8e8;
+  color: #c47d0e;
+}
+
+.expire-info {
+  text-align: right;
+}
+
+.usage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12rpx;
+}
+
+.usage-item {
+  padding: 20rpx 12rpx;
+  border-radius: 14rpx;
+  background: #f5f7fc;
+  text-align: center;
+}
+
+.usage-value {
+  display: block;
+  color: #173252;
+  font-size: 26rpx;
+  font-weight: 700;
+  line-height: 34rpx;
+}
+
+.usage-label {
+  display: block;
+  margin-top: 4rpx;
+  color: #8a9aab;
+  font-size: 22rpx;
+}
+
+.upgrade-tip {
+  text-align: center;
+  background: #fafcff;
+  border: 1rpx solid #e0e8f5;
+}
+
+.upgrade-title {
+  display: block;
+  color: #0f4088;
+  font-size: 30rpx;
+  font-weight: 800;
+  margin-bottom: 10rpx;
+}
+
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.compare-card {
+  overflow: hidden;
+}
+
+.compare-row {
+  min-height: 76rpx;
+  padding: 0 22rpx;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  align-items: center;
+  border-bottom: 1rpx solid #e5ebf3;
+  color: #61758c;
+  font-size: 23rpx;
+  text-align: center;
+}
+
+.compare-head {
+  background: #eef5ff;
+  color: #173252;
+  font-weight: 800;
+}
+
+.compare-name {
+  text-align: left;
+}
+
+.addon-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.addon-name,
+.addon-price,
+.addon-action {
+  display: block;
+}
+
+.addon-name {
+  min-height: 66rpx;
+  color: #173252;
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.addon-price {
+  margin-top: 12rpx;
+  color: #d9473f;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.addon-action {
+  margin-top: 12rpx;
+  color: #0f4088;
+  font-size: 23rpx;
+  font-weight: 700;
+}

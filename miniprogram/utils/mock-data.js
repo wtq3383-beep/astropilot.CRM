@@ -1,21 +1,4 @@
-const profiles = [
-  {
-    id: 'p_self',
-    name: '我自己',
-    relation: '本人',
-    age: 31,
-    gender: '男',
-    latestCheckDate: '2026-03-18'
-  },
-  {
-    id: 'p_mother',
-    name: '王秀兰',
-    relation: '母亲',
-    age: 58,
-    gender: '女',
-    latestCheckDate: '2025-11-02'
-  }
-];
+const profiles = [];
 
 const reports = [
   {
@@ -23,7 +6,7 @@ const reports = [
     profileId: 'p_self',
     year: 2026,
     checkDate: '2026-03-18',
-    hospital: '上海嘉衡体检中心',
+    hospital: '上海嘉会体检中心',
     riskLevel: 'medium',
     tags: ['年度体检', 'OCR已校对'],
     summary: '本次存在 3 项异常，血脂较去年改善，空腹血糖略有上升。',
@@ -44,7 +27,7 @@ const reports = [
     profileId: 'p_self',
     year: 2025,
     checkDate: '2025-03-22',
-    hospital: '上海嘉衡体检中心',
+    hospital: '上海嘉会体检中心',
     riskLevel: 'medium',
     tags: ['年度体检'],
     summary: '血脂和尿酸偏高，建议控制饮食并保持运动。',
@@ -58,6 +41,25 @@ const reports = [
       { name: '低密度脂蛋白', value: '3.5', unit: 'mmol/L', range: '0-3.4', status: 'high', trend: '首次记录' },
       { name: '尿酸', value: '472', unit: 'umol/L', range: '208-428', status: 'high', trend: '首次记录' },
       { name: 'BMI', value: '25.2', unit: '', range: '18.5-23.9', status: 'high', trend: '首次记录' }
+    ]
+  },
+  {
+    id: 'r_2026_wife',
+    profileId: 'p_wife',
+    year: 2026,
+    checkDate: '2026-02-10',
+    hospital: '上海美年大健康',
+    riskLevel: 'low',
+    tags: ['年度体检'],
+    summary: '各项指标基本正常，继续保持健康生活方式。',
+    abnormalCount: 0,
+    betterCount: 1,
+    worseCount: 0,
+    stableCount: 6,
+    indicators: [
+      { name: '空腹血糖', value: '5.1', unit: 'mmol/L', range: '3.9-6.1', status: 'normal', trend: '稳定' },
+      { name: '总胆固醇', value: '4.6', unit: 'mmol/L', range: '0-5.2', status: 'normal', trend: '轻微变好' },
+      { name: '尿酸', value: '310', unit: 'umol/L', range: '208-428', status: 'normal', trend: '稳定' }
     ]
   },
   {
@@ -83,7 +85,7 @@ const reports = [
 ];
 
 function getProfileById(profileId) {
-  return profiles.find((item) => item.id === profileId) || profiles[0];
+  return profiles.find((item) => item.id === profileId) || profiles[0] || null;
 }
 
 function calculateAge(birthday) {
@@ -134,6 +136,20 @@ function getDashboard(profileId) {
   const latestReport = getLatestReport(profileId);
   const profile = getProfileById(profileId);
 
+  if (!profile) {
+    return {
+      profile: null,
+      latestReport: null,
+      stats: {
+        totalReports: 0,
+        abnormalCount: 0,
+        betterCount: 0,
+        reminders: 0
+      },
+      reminders: ['请先前往家庭档案页添加家庭成员']
+    };
+  }
+
   if (!latestReport) {
     return {
       profile,
@@ -160,6 +176,118 @@ function getDashboard(profileId) {
     reminders: latestReport.riskLevel === 'high'
       ? ['存在持续异常指标，建议安排复查', 'OCR 校对已完成，可导出年度摘要']
       : ['最近一次体检已归档，建议补充家庭成员报告']
+  };
+}
+
+function getHomeDashboard(profileId) {
+  const pid = profileId || 'p_self';
+  const profile = getProfileById(pid);
+  const allProfiles = profiles.filter((p) => p.id !== pid);
+  const latestReport = getLatestReport(pid);
+
+  if (!profile) {
+    return {
+      currentProfile: {
+        id: pid,
+        name: '未设置',
+        age: 0,
+        avatar: '',
+        relation: '本人',
+        role: '家庭健康管理员'
+      },
+      otherProfiles: [],
+      lastReportDate: '暂无报告',
+      riskTotal: 0,
+      riskLevel: 'low',
+      healthScore: 0,
+      healthSummary: '请先添加家庭成员，建立健康档案',
+      upNum: 0,
+      downNum: 0,
+      watchNum: 0,
+      reviewNum: 0,
+      observeNum: 0,
+      newReportNum: '+',
+      memberTotal: 0,
+      aiAdvice: '请先前往家庭档案页添加家庭成员，然后上传体检报告获取个性化健康建议',
+      abnormalNote: '暂无异常指标',
+      hospitalInfo: { name: '暂无机构', date: '', abnormalCount: 0, totalChecks: 0 }
+    };
+  }
+
+  const riskTotal = latestReport ? latestReport.abnormalCount : 0;
+  const healthScore = Math.max(50, 100 - riskTotal * 5);
+  let upNum = 0;
+  let downNum = 0;
+  let watchNum = 0;
+  let reviewNum = 0;
+  let observeNum = 0;
+
+  if (latestReport && latestReport.indicators) {
+    latestReport.indicators.forEach((ind) => {
+      if (ind.trend && ind.trend.indexOf('变坏') !== -1) upNum++;
+      if (ind.trend && ind.trend.indexOf('变好') !== -1) downNum++;
+      if (ind.status === 'high' || ind.status === 'low') {
+        if (ind.trend && ind.trend.indexOf('持续异常') !== -1) reviewNum++;
+        else watchNum++;
+      } else {
+        observeNum++;
+      }
+    });
+  }
+
+  function formatDate(dateStr) {
+    if (!dateStr) return '暂无';
+    const parts = dateStr.split('-');
+    if (parts.length === 3) return Number(parts[1]) + '月' + Number(parts[2]) + '日';
+    return dateStr;
+  }
+
+  const riskLevel = latestReport ? (latestReport.riskLevel || 'low') : 'low';
+  let healthSummary = '整体健康良好，需关注' + reviewNum + '项指标';
+  if (riskTotal === 0) healthSummary = '整体健康良好，各项指标基本正常';
+  else if (reviewNum === 0) healthSummary = '整体健康良好，建议保持年度体检习惯';
+
+  const aiAdvice = '根据您的体检数据，空腹血糖和尿酸轻度偏高，建议控制饮食糖分和嘌呤摄入，增加有氧运动，3个月后复查相关指标。继续保持血脂管理成果。';
+  const abnormalNote = '空腹血糖 6.2 mmol/L 偏高；尿酸 458 umol/L 偏高，建议关注饮食控制。';
+
+  const hospitalInfo = latestReport ? {
+    name: latestReport.hospital || '上海嘉会体检中心',
+    date: latestReport.checkDate || '2026-03-18',
+    abnormalCount: latestReport.abnormalCount || 3,
+    totalChecks: (latestReport.indicators && latestReport.indicators.length) || 6
+  } : { name: '暂无机构', date: '', abnormalCount: 0, totalChecks: 0 };
+
+  return {
+    currentProfile: {
+      id: profile.id || pid,
+      name: profile.name || '未知',
+      age: profile.age || 0,
+      avatar: profile.avatar || '',
+      relation: profile.relation || '本人',
+      role: profile.relation === '本人' ? '家庭健康管理员' : '家庭成员'
+    },
+    otherProfiles: allProfiles.map((p) => ({
+      id: p.id,
+      name: p.name,
+      avatar: p.avatar || '',
+      relation: p.relation || '',
+      hasReport: getReportsByProfileId(p.id).length > 0
+    })),
+    lastReportDate: latestReport ? formatDate(latestReport.checkDate) : '暂无报告',
+    riskTotal,
+    riskLevel,
+    healthScore,
+    healthSummary,
+    upNum,
+    downNum,
+    watchNum,
+    reviewNum,
+    observeNum,
+    newReportNum: '+',
+    memberTotal: profiles.length,
+    aiAdvice,
+    abnormalNote,
+    hospitalInfo
   };
 }
 
@@ -250,7 +378,12 @@ function createProfile(payload) {
     relation: payload.relation,
     gender: payload.gender,
     birthday: payload.birthday,
-    age: calculateAge(payload.birthday)
+    age: calculateAge(payload.birthday),
+    avatar: payload.avatar || '',
+    smokeText: payload.smokingStatus || payload.smokeText || '不吸烟',
+    drinkText: payload.drinkingStatus || payload.drinkText || '不饮酒',
+    diseaseTags: payload.diseaseTags || payload.historyTags || [],
+    allergies: payload.allergies || payload.allergyTags || []
   };
 
   profiles.push(profile);
@@ -265,11 +398,12 @@ function updateProfile(profileId, payload) {
   const profile = profiles.find((item) => item.id === profileId);
   if (!profile) return null;
 
-  profile.name = payload.displayName || profile.name;
-  profile.displayName = payload.displayName || profile.displayName || profile.name;
+  profile.name = payload.displayName || payload.name || profile.name;
+  profile.displayName = payload.displayName || payload.name || profile.displayName || profile.name;
   profile.relation = payload.relation || profile.relation;
   profile.gender = payload.gender || profile.gender;
   profile.birthday = payload.birthday || profile.birthday;
+  profile.avatar = payload.avatar || profile.avatar;
   profile.age = calculateAge(profile.birthday);
 
   return {
@@ -310,6 +444,7 @@ module.exports = {
   getReportById,
   getLatestReport,
   getDashboard,
+  getHomeDashboard,
   getTrendByIndicator,
   getAvailableYears,
   getYearlyAnalysis,

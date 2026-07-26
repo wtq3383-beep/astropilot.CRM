@@ -1,0 +1,9 @@
+<view class="custom-navbar" style="padding-top: {{statusBarHeight}}px;">
+  <view class="navbar-content">
+    <view wx:if="{{showBack}}" class="navbar-back" bindtap="onBack" hover-class="navbar-hover">‹</view>
+    <view class="navbar-brand">
+      <image class="navbar-logo" src="/assets/logo.png" mode="aspectFill" />
+      <text class="navbar-title">{{title}}</text>
+    </view>
+  </view>
+</view>

@@ -7,6 +7,7 @@ Page({
     indicators: [],
     saving: false
   },
+
   onLoad(options) {
     const taskId = options.taskId || 'mock_task_001';
     wx.setNavigationBarTitle({
@@ -20,18 +21,21 @@ Page({
       });
     });
   },
+
   onBaseInput(event) {
     const { field } = event.currentTarget.dataset;
     this.setData({
       [`baseInfo.${field}`]: event.detail.value
     });
   },
+
   onIndicatorInput(event) {
     const { index, field } = event.currentTarget.dataset;
     this.setData({
       [`indicators[${index}].${field}`]: event.detail.value
     });
   },
+
   confirmSave() {
     this.setData({ saving: true });
     reportService.confirmOcrTask(this.data.taskId, {

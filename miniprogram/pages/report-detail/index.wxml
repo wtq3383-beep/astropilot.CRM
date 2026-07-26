@@ -1,44 +1,48 @@
-<view class="page">
-  <view class="card empty" wx:if="{{loading}}">加载中...</view>
-  <view class="card empty" wx:elif="{{error}}">{{error}}</view>
-  <block wx:elif="{{report}}">
-  <view class="hero-card">
-    <view class="row detail-head">
-      <view>
-        <view class="hero-title">{{report.hospital}}</view>
-        <view class="muted hero-desc">{{report.checkDate}} · {{report.year}} 年体检</view>
-      </view>
-      <view class="tag risk-pill {{report.riskLevel === 'high' ? 'risk-high' : report.riskLevel === 'medium' ? 'risk-medium' : 'risk-low'}}">
-        {{report.riskLevel === 'high' ? '高风险' : report.riskLevel === 'medium' ? '中风险' : '低风险'}}
-      </view>
-    </view>
-    <view class="detail-summary">{{report.summary}}</view>
-    <view class="chip-row detail-tag-row">
-      <text class="tag" wx:for="{{report.tags}}" wx:key="*this">{{item}}</text>
-    </view>
+<custom-navbar title="康档管家" showBack="{{true}}" />
+<view class="kd-page">
+  <view wx:if="{{loading}}" class="kd-empty kd-gap">
+    <text class="kd-empty-title">正在加载报告</text>
+    <text class="kd-empty-desc">请稍候。</text>
+  </view>
+  <view wx:elif="{{error}}" class="kd-empty kd-gap">
+    <text class="kd-empty-title">{{error}}</text>
+    <text class="kd-empty-desc">请返回报告归档重新打开。</text>
   </view>
 
-  <view class="section-title page-block-margin">指标明细</view>
-  <view class="list-gap">
-    <view class="card indicator-card card-pressable" wx:for="{{report.indicators}}" wx:key="name" data-name="{{item.name}}" bindtap="openTrend" hover-class="pressable-hover" hover-stay-time="80">
-      <view class="row indicator-head">
-        <view>
-          <view class="indicator-name">{{item.name}}</view>
-          <view class="muted card-subtitle">参考范围 {{item.range}} {{item.unit}}</view>
+  <block wx:elif="{{report}}">
+    <view class="detail-hero kd-card kd-card-pad">
+      <view class="kd-between">
+        <view class="detail-title-wrap">
+          <text class="detail-title">{{report.hospital}}</text>
+          <text class="detail-subtitle">{{report.memberName}} · {{report.checkDate}}</text>
         </view>
-        <view class="indicator-value-box">
-          <view class="indicator-value">{{item.value}} {{item.unit}}</view>
-          <view class="tag indicator-status {{item.status === 'high' || item.status === 'low' ? 'risk-high' : 'risk-low'}}">
-            {{item.status === 'high' ? '偏高' : item.status === 'low' ? '偏低' : '正常'}}
-          </view>
-        </view>
+        <text class="{{report.statusClass}}">{{report.riskText}}</text>
       </view>
-      <view class="split-line"></view>
-      <view class="indicator-foot">
-        <view class="muted">趋势：{{item.trend}}</view>
-        <view class="indicator-link">查看趋势 ></view>
+      <text class="detail-summary">{{report.summary}}</text>
+      <view class="tag-row">
+        <text wx:for="{{report.tags}}" wx:key="*this" class="tag-item">{{item}}</text>
       </view>
     </view>
-  </view>
+
+    <text class="kd-section-title">指标明细</text>
+    <view class="indicator-list">
+      <view wx:for="{{report.indicators}}" wx:key="id" class="indicator-card kd-card" data-name="{{item.name}}" bindtap="openTrend" hover-class="kd-hover">
+        <view class="kd-between">
+          <view class="indicator-copy">
+            <text class="indicator-name">{{item.name}}</text>
+            <text class="indicator-range">{{item.rangeText}}</text>
+          </view>
+          <view class="indicator-value-box">
+            <text class="indicator-value">{{item.value}}{{item.unit}}</text>
+            <text class="{{item.statusClass}}">{{item.statusText}}</text>
+          </view>
+        </view>
+        <view class="split-line"></view>
+        <view class="indicator-foot">
+          <text class="trend-text">趋势：{{item.trend}}</text>
+          <text class="indicator-link">查看趋势 ›</text>
+        </view>
+      </view>
+    </view>
   </block>
 </view>

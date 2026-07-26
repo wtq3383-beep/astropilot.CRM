@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "membership-card": "/components/membership-card/membership-card"
+  },
+  "navigationBarTitleText": "会员中心"
+}

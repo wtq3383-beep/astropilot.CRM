@@ -1,6 +1,10 @@
 {
-  "navigationBarTitleText": "康档管家",
   "usingComponents": {
-    "state-panel": "/components/state-panel/index"
-  }
+    "ad-banner": "/components/ad-banner/ad-banner"
+  },
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "康档管家",
+  "navigationBarBackgroundColor": "#0f4088",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true
 }

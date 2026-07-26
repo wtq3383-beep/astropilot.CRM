@@ -1,132 +1,177 @@
-const reportService = require('../../services/report');
+var memberStore = require('../../utils/members');
+var adminStore = require('../../utils/admin');
+var reportStore = require('../../utils/reports');
+var nav = require('../../utils/navigate');
+var permissions = require('../../utils/permissions');
+
+var TAB_PAGES = {
+  '/pages/index/index': true,
+  '/pages/reports/index': true,
+  '/pages/family/index': true,
+  '/pages/profile/index': true
+};
+
+function openPage(url, title) {
+  var action = TAB_PAGES[url] ? nav.switchTab : nav.to;
+  action(url, { title: '页面加载中', failText: title ? title + '暂不可用' : '页面暂不可用' });
+}
+
+function getAge(birthday) {
+  if (!birthday) return '';
+  var year = Number(String(birthday).slice(0, 4));
+  if (!year) return '';
+  return new Date().getFullYear() - year + '岁';
+}
+
+function countReports(reports, memberId) {
+  return reports.filter(function (item) {
+    return String(item.memberId || '') === String(memberId || '');
+  }).length;
+}
+
+function buildCurrentMember(member, reports, adminProfile) {
+  adminProfile = adminProfile || adminStore.readAdminProfile();
+  if (!member || member.relation === '本人') {
+    member = Object.assign({}, member || {}, {
+      id: member && member.id ? member.id : adminStore.ADMIN_ID,
+      name: adminProfile.name,
+      displayName: adminProfile.name,
+      relation: '本人',
+      avatar: adminProfile.avatar,
+      role: adminProfile.identity,
+      identity: adminProfile.identity,
+      phone: adminProfile.phone,
+      birthday: adminProfile.birthday
+    });
+  }
+
+  var reportCount = countReports(reports, member.id);
+  var age = getAge(member.birthday);
+  var parts = [];
+  if (member.identity || member.role) {
+    parts.push(member.identity || member.role);
+  } else if (age) {
+    parts.push(age);
+  }
+  parts.push(member.relation || '成员');
+  parts.push(reportCount ? '已归档' + reportCount + '份报告' : '暂无归档报告');
+
+  return {
+    name: member.name || member.displayName || '家庭成员',
+    relation: member.relation || '成员',
+    avatar: member.avatar || adminStore.DEFAULT_AVATAR,
+    desc: parts.join(' · ')
+  };
+}
+
+function buildMemberChips(members, activeId, adminProfile) {
+  return members.map(function (item) {
+    var avatar = item.avatar || adminStore.DEFAULT_AVATAR;
+    if (item.relation === '本人') {
+      avatar = (adminProfile || adminStore.readAdminProfile()).avatar;
+    }
+    return {
+      id: item.id,
+      name: item.name || item.displayName || '成员',
+      avatar: avatar,
+      activeClass: String(item.id) === String(activeId) ? 'member-chip-active' : '',
+      avatarClass: String(item.id) === String(activeId) ? '' : 'chip-avatar-muted'
+    };
+  });
+}
 
 Page({
   data: {
-    dashboard: null,
-    profileOptions: [],
-    statCards: [],
-    quickActions: [
-      {
-        key: 'upload',
-        iconText: 'UP',
-        title: '上传报告',
-        desc: '支持图片、PDF 与 OCR 自动识别'
-      },
-      {
-        key: 'analysis',
-        iconText: 'AN',
-        title: '健康分析',
-        desc: '查看变好、变坏与持续异常项目'
-      },
-      {
-        key: 'reports',
-        iconText: 'RP',
-        title: '报告列表',
-        desc: '查看全部报告与 OCR 校对状态'
-      },
-      {
-        key: 'family',
-        iconText: 'FM',
-        title: '家庭档案',
-        desc: '切换家人视角并管理成员信息'
-      }
-    ],
-    reminderCards: [],
-    loading: true,
-    error: ''
+    members: [],
+    memberChips: [],
+    reports: [],
+    hasReports: false,
+    adminInfo: adminStore.readAdminProfile(),
+    currentMember: buildCurrentMember(null, [], adminStore.readAdminProfile()),
+    riskText: '中风险',
+    riskMainText: '最近一次体检已归档，建议补充家庭成员报告',
+    riskActionText: '建议尽快安排复查，关注相关指标变化趋势',
+    healthScore: 85,
+    scoreTrend: '↑2｜需关注3项',
+    reviewNum: 1,
+    observeNum: 2,
+    memberTotal: 0
+    ,
+    canUseOcr: true
   },
-  onShow() {
-    this.loadData();
-  },
-  loadData() {
-    this.setData({
-      loading: true,
-      error: ''
-    });
-    Promise.all([reportService.getDashboard(), reportService.getProfiles()]).then(([dashboard, profileOptions]) => {
-      const statCards = [
-        { key: 'reports', iconText: 'RP', label: '历年报告', value: dashboard.stats.totalReports },
-        { key: 'abnormal', iconText: 'AL', label: '本次异常项', value: dashboard.stats.abnormalCount },
-        { key: 'better', iconText: 'UP', label: '改善指标', value: dashboard.stats.betterCount },
-        { key: 'reminders', iconText: 'NT', label: '待处理提醒', value: dashboard.stats.reminders }
-      ];
-      const reminderCards = (dashboard.reminders || []).map((item, index) => ({
-        id: `reminder_${index}`,
-        text: item,
-        actionText: index === 0 ? '查看详情' : '稍后处理'
-      }));
 
-      this.setData({
-        dashboard,
-        profileOptions,
-        statCards,
-        reminderCards,
-        loading: false
+  onLoad: function () {
+    wx.setNavigationBarTitle({
+      title: '康档管家'
+    });
+  },
+
+  onShow: function () {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({
+        selected: 0
       });
-    }).catch(() => {
-      this.setData({
-        loading: false,
-        error: '首页数据加载失败，请稍后重试'
-      });
-    });
-  },
-  onProfileChange(event) {
-    const profileId = event.currentTarget.dataset.id;
-    reportService.setActiveProfileId(profileId);
-    this.loadData();
-  },
-  goUpload() {
-    wx.navigateTo({
-      url: '/pages/upload/index'
-    });
-  },
-  goAnalysis() {
-    wx.navigateTo({
-      url: '/pages/analysis/index'
-    });
-  },
-  goReports() {
-    wx.switchTab({
-      url: '/pages/reports/index'
-    });
-  },
-  goFamily() {
-    wx.switchTab({
-      url: '/pages/family/index'
-    });
-  },
-  onQuickActionTap(event) {
-    const { key } = event.currentTarget.dataset;
-    if (key === 'upload') {
-      this.goUpload();
-      return;
     }
-    if (key === 'analysis') {
-      this.goAnalysis();
-      return;
-    }
-    if (key === 'reports') {
-      this.goReports();
-      return;
-    }
-    this.goFamily();
+    this.syncData();
   },
-  goDetail() {
-    const latestReport = this.data.dashboard && this.data.dashboard.latestReport;
-    if (!latestReport) return;
-    wx.navigateTo({
-      url: `/pages/report-detail/index?id=${latestReport.id}`
+
+  onPullDownRefresh: function () {
+    this.syncData();
+    wx.stopPullDownRefresh();
+  },
+
+  syncData: function () {
+    var adminInfo = adminStore.readAdminProfile();
+    var members = adminStore.syncAdminToMembers(memberStore.readMembers(), adminInfo);
+    members = memberStore.saveMembers(members);
+    var reports = reportStore.readReports();
+    var reviewPlans = reportStore.readReviewPlans();
+    var activeId = memberStore.getActiveMemberId(members);
+    var activeIndex = memberStore.findMemberIndex(members, activeId);
+    var current = activeIndex >= 0 ? members[activeIndex] : members[0];
+    var abnormalReports = reports.filter(function (item) {
+      return Number(item.abnormalCount || 0) > 0 || item.riskLevel === 'high';
+    });
+
+    this.setData({
+      adminInfo: adminInfo,
+      members: members,
+      memberChips: buildMemberChips(members, activeId, adminInfo),
+      reports: reports,
+      hasReports: reports.length > 0,
+      currentMember: buildCurrentMember(current, reports, adminInfo),
+      riskText: abnormalReports.length ? '中风险' : '低风险',
+      riskMainText: abnormalReports.length ? '发现' + abnormalReports.length + '份报告存在异常指标' : '暂无异常指标，建议定期归档体检报告',
+      riskActionText: reviewPlans.length ? '已生成' + reviewPlans.length + '项复查计划' : '继续保持健康档案更新',
+      reviewNum: reviewPlans.length,
+      observeNum: Math.max(reports.length - abnormalReports.length, 0),
+      memberTotal: members.length
+      ,
+      canUseOcr: permissions.can('useOcr')
     });
   },
-  handleReminderAction(event) {
-    const { index } = event.currentTarget.dataset;
-    if (index === 0) {
-      this.goAnalysis();
-      return;
-    }
-    wx.showToast({
-      title: '已加入待办',
-      icon: 'success'
-    });
+
+  onMemberChipTap: function (event) {
+    var id = event.currentTarget.dataset.id;
+    if (!id) return;
+    memberStore.setActiveMemberId(id);
+    this.syncData();
+  },
+
+  goFamily: function () {
+    openPage('/pages/family/index', '家庭档案');
+  },
+
+  goReports: function () {
+    openPage('/pages/reports/index', '报告归档');
+  },
+
+  goUpload: function () {
+    if (!permissions.can('useOcr')) return;
+    openPage('/pages/upload/index', '上传报告');
+  },
+
+  goReviewFollowup: function () {
+    openPage('/pages/reminder-settings/index', '复查提醒');
   }
 });

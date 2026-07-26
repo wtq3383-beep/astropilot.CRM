@@ -1,0 +1,137 @@
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.42);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-card {
+  width: 620rpx;
+  max-height: 80vh;
+  padding: 36rpx 32rpx 28rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 12rpx;
+}
+
+.modal-icon {
+  font-size: 32rpx;
+}
+
+.modal-title {
+  flex: 1;
+  color: #173252;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.modal-close {
+  color: #9aa6b3;
+  font-size: 28rpx;
+}
+
+.modal-desc {
+  display: block;
+  color: #6d7f95;
+  font-size: 25rpx;
+  line-height: 36rpx;
+  margin-bottom: 24rpx;
+}
+
+.modal-plans {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  margin-bottom: 24rpx;
+}
+
+.modal-plan {
+  padding: 24rpx;
+  border-radius: 18rpx;
+  border: 1rpx solid #e5ebf3;
+  background: #fafbfd;
+}
+
+.modal-plan-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14rpx;
+}
+
+.modal-plan-name {
+  color: #173252;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.modal-plan-price-row {
+  display: flex;
+  align-items: baseline;
+}
+
+.modal-plan-price {
+  color: #d9473f;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.modal-plan-unit {
+  color: #8a9aab;
+  font-size: 22rpx;
+  margin-left: 4rpx;
+}
+
+.modal-plan-features {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.modal-plan-feature {
+  color: #4a5d74;
+  font-size: 23rpx;
+  line-height: 32rpx;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.modal-btn-cancel {
+  flex: 1;
+  height: 76rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid #d3dce8;
+  color: #5a6575;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.modal-btn-upgrade {
+  flex: 2;
+  height: 76rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f4088;
+  color: #ffffff;
+  font-size: 26rpx;
+  font-weight: 700;
+}

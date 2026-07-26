@@ -1,0 +1,19 @@
+<view class="tab-bar">
+  <view
+    wx:for="{{list}}"
+    wx:key="index"
+    class="tab-item {{selected === index ? 'tab-active' : ''}}"
+    data-path="{{item.pagePath}}"
+    data-index="{{index}}"
+    bindtap="switchTab"
+  >
+    <view class="tab-icon">
+      <view wx:if="{{index === 0}}" class="icon-home {{selected === index ? 'icon-active' : ''}}"></view>
+      <view wx:elif="{{index === 1}}" class="icon-report {{selected === index ? 'icon-active' : ''}}"></view>
+      <image wx:elif="{{index === 2}}" class="icon-logo {{selected === index ? 'icon-logo-active' : ''}}" src="/assets/tabbar/tab-family-logo.png" mode="aspectFill" />
+      <view wx:elif="{{index === 3}}" class="icon-trend {{selected === index ? 'icon-active' : ''}}"></view>
+      <view wx:else class="icon-profile {{selected === index ? 'icon-active' : ''}}"></view>
+    </view>
+    <text class="tab-text {{selected === index ? 'text-active' : ''}}">{{item.text}}</text>
+  </view>
+</view>

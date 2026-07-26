@@ -4,9 +4,14 @@
   "description": "康档管家微信小程序",
   "appid": "wxfad4f48b10de2899",
   "compileType": "miniprogram",
-  "libVersion": "3.6.5",
+  "libVersion": "3.15.2",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "miniprogram/utils/paddle-ocr/models"
+      }
+    ],
     "include": []
   },
   "setting": {

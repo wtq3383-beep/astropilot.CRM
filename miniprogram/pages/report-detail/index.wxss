@@ -1,50 +1,123 @@
-.detail-head {
-  align-items: flex-start;
+.detail-hero {
+  margin-top: 24rpx;
 }
 
-.risk-pill {
-  margin-right: 0;
-  font-weight: 700;
-  box-shadow: 0 10rpx 22rpx rgba(84, 59, 15, 0.12);
+.detail-title-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.detail-title {
+  display: block;
+  color: #173252;
+  font-size: 32rpx;
+  line-height: 42rpx;
+  font-weight: 800;
+}
+
+.detail-subtitle {
+  display: block;
+  margin-top: 8rpx;
+  color: #71839a;
+  font-size: 23rpx;
+  line-height: 31rpx;
 }
 
 .detail-summary {
-  margin-top: 20rpx;
-  line-height: 1.8;
-  color: #3a3228;
+  display: block;
+  margin-top: 22rpx;
+  color: #526a86;
+  font-size: 25rpx;
+  line-height: 38rpx;
 }
 
-.detail-tag-row {
-  margin-top: 18rpx;
+.tag-row {
+  margin-top: 20rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.tag-item {
+  padding: 7rpx 14rpx;
+  border-radius: 16rpx;
+  background: #eef5ff;
+  color: #0f4088;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.indicator-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
 }
 
 .indicator-card {
-  padding: 28rpx;
+  padding: 24rpx;
+  box-sizing: border-box;
 }
 
-.indicator-head {
-  align-items: flex-start;
+.indicator-copy {
+  min-width: 0;
+  flex: 1;
 }
 
 .indicator-name {
-  font-size: 32rpx;
-  font-weight: 700;
-  color: #2b251f;
+  display: block;
+  color: #173252;
+  font-size: 29rpx;
+  line-height: 38rpx;
+  font-weight: 800;
+}
+
+.indicator-range {
+  display: block;
+  margin-top: 6rpx;
+  color: #71839a;
+  font-size: 22rpx;
+  line-height: 30rpx;
 }
 
 .indicator-value-box {
-  text-align: right;
+  margin-left: 18rpx;
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
 }
 
 .indicator-value {
-  font-size: 34rpx;
-  font-weight: 700;
-  color: #1f5f52;
+  display: block;
+  color: #0f4088;
+  font-size: 30rpx;
+  line-height: 38rpx;
+  font-weight: 800;
 }
 
-.indicator-status {
+.status-warn {
   margin-top: 8rpx;
-  margin-right: 0;
+  padding: 5rpx 12rpx;
+  border-radius: 999rpx;
+  background: #fff3e5;
+  color: #f28c28;
+  font-size: 21rpx;
+  font-weight: 800;
+}
+
+.status-ok {
+  margin-top: 8rpx;
+  padding: 5rpx 12rpx;
+  border-radius: 999rpx;
+  background: #eaf8ef;
+  color: #38a854;
+  font-size: 21rpx;
+  font-weight: 800;
+}
+
+.split-line {
+  height: 1rpx;
+  margin: 18rpx 0;
+  background: #e5ebf3;
 }
 
 .indicator-foot {
@@ -54,9 +127,15 @@
   gap: 16rpx;
 }
 
+.trend-text {
+  color: #71839a;
+  font-size: 23rpx;
+  line-height: 32rpx;
+}
+
 .indicator-link {
   flex-shrink: 0;
-  color: #1f5f52;
-  font-weight: 700;
+  color: #0f4088;
+  font-weight: 800;
   font-size: 24rpx;
 }

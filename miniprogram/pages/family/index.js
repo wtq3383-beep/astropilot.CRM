@@ -1,205 +1,252 @@
-const reportService = require('../../services/report');
+/* ============================================================
+   家庭档案 — 康档管家
+   数据同步：admin.js + members.js + reports.js
+   ============================================================ */
 
-function formatProfileMeta(profile) {
-  const relationGenderMap = {
-    本人: '',
-    父亲: '',
-    母亲: '',
-    配偶: profile.gender || '',
-    儿子: '',
-    女儿: '',
-    其他: profile.gender || ''
+var memberStore = require('../../utils/members');
+var adminStore = require('../../utils/admin');
+var userStorage = require('../../utils/userStorage');
+var reportStore = require('../../utils/reports');
+var permissions = require('../../utils/permissions');
+
+/* ---- 工具函数 ---- */
+
+function countReports(reports, memberId) {
+  return (Array.isArray(reports) ? reports : []).filter(function (item) {
+    return String(item.memberId || '') === String(memberId || '');
+  }).length;
+}
+
+function smokingLabel(value) {
+  var map = { never: '不吸烟', occasionally: '偶尔吸', often: '经常吸' };
+  return map[value] || value || '不吸烟';
+}
+
+function drinkingLabel(value) {
+  var map = { never: '不饮酒', occasionally: '偶尔饮', often: '经常饮' };
+  return map[value] || value || '不饮酒';
+}
+
+function historyCount(member) {
+  var tags = Array.isArray(member.riskTags) ? member.riskTags : [];
+  return tags.length;
+}
+
+function buildMemberCard(item, index, activeId, reports, canManage) {
+  var name = item.name || item.displayName || '家庭成员';
+  var id = item.id || ('member_' + index);
+  var reportCount = countReports(reports, id) || Number(item.reportCount || 0);
+  var isCurrent = String(id) === String(activeId);
+  var riskLevel = item.riskLevel || (Number(item.abnormalCount || 0) > 0 ? 'medium' : 'low');
+  var historyCountVal = historyCount(item);
+  var smokeText = userStorage.SMOKING_MAP[item.smoking] || smokingLabel(item.smoking);
+  var drinkText = userStorage.DRINKING_MAP[item.drinking] || drinkingLabel(item.drinking);
+
+  return {
+    id: id,
+    displayName: name,
+    relation: item.relation || '成员',
+    avatar: item.avatar || '',
+    avatarLetter: memberStore.getAvatarLetter(item),
+    isCurrent: isCurrent,
+    latestText: reportCount ? '最近报告已归档 ' + reportCount + ' 份' : '暂无归档报告',
+    reportCount: reportCount,
+    statusText: riskLevel === 'low' ? '正常' : '需复查',
+    riskLevel: riskLevel,
+    historyText: '病史 ' + historyCountVal + ' 项 · ' + smokeText + ' · ' + drinkText,
+    rawIndex: index
+    ,
+    roleKey: item.roleKey,
+    roleLabel: item.roleLabel,
+    showRoleBadge: item.roleKey === permissions.ROLE_OWNER || item.roleKey === permissions.ROLE_CO_ADMIN,
+    canOperate: canManage && !(permissions.getCurrentRole() === permissions.ROLE_CO_ADMIN && item.roleKey === permissions.ROLE_OWNER)
   };
-  const genderText = relationGenderMap[profile.relation];
-  return [profile.relation, genderText, `${profile.age} 岁`].filter(Boolean).join(' · ');
 }
 
 Page({
   data: {
-    profiles: [],
-    activeProfileId: '',
-    loading: true,
-    saving: false,
-    error: '',
-    formMode: 'create',
-    editingId: '',
-    form: {
-      displayName: '',
-      relation: '母亲',
-      gender: '女',
-      birthday: '1970-01-01'
-    },
-    relationOptions: ['本人', '父亲', '母亲', '配偶', '儿子', '女儿', '其他'],
-    relationIndex: 2,
-    genderOptions: ['男', '女'],
-    genderIndex: 1
+    members: [],
+    memberCards: [],
+    reports: [],
+    hasMembers: false,
+    memberCount: 0,
+    activeMemberId: '',
+    showMemberActions: false,
+    actionMember: null,
+    memberActions: [
+      { key: 'edit', text: '编辑成员' },
+      { key: 'unbind', text: '解除绑定', danger: true }
+    ],
+    canInvite: false,
+    canManageMembers: false,
+    inviteToken: ''
   },
-  onShow() {
-    this.loadProfiles();
-  },
-  loadProfiles() {
-    this.setData({
-      loading: true,
-      error: ''
-    });
-    reportService.getProfiles().then((profiles) => {
-      const normalizedProfiles = profiles.map((item) => ({
-        ...item,
-        metaText: formatProfileMeta(item)
-      }));
-      this.setData({
-        profiles: normalizedProfiles,
-        activeProfileId: reportService.getActiveProfileId(),
-        loading: false,
-        saving: false
+
+  onLoad: function (options) {
+    wx.setNavigationBarTitle({ title: '家庭档案' });
+    if (options && options.familyInvite) {
+      var accepted = permissions.acceptInvite(options.familyInvite);
+      wx.showModal({
+        title: accepted.success ? '授权成功' : '无法接受邀请',
+        content: accepted.success ? '你已成为协同管理员，可管理成员、归档报告并导出单人健康数据。' : accepted.message,
+        showCancel: false
       });
-    }).catch(() => {
-      this.setData({
-        loading: false,
-        error: '家庭档案加载失败'
-      });
-    });
+    }
   },
-  switchProfile(event) {
-    const { id } = event.currentTarget.dataset;
-    reportService.setActiveProfileId(id);
-    this.setData({ activeProfileId: id });
-    wx.showToast({
-      title: '已切换档案对象',
-      icon: 'success'
-    });
+
+  noop: function () {},
+
+  onShow: function () {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 2 });
+    }
+    this.loadMembers();
   },
-  startCreate() {
-    this.resetForm();
-    wx.pageScrollTo({
-      selector: '.add-member-panel',
-      duration: 260
-    });
+
+  onPullDownRefresh: function () {
+    this.loadMembers();
+    wx.stopPullDownRefresh();
   },
-  onInput(event) {
-    const { field } = event.currentTarget.dataset;
-    this.setData({
-      [`form.${field}`]: event.detail.value
+
+  /* ---- 数据加载 ---- */
+
+  loadMembers: function () {
+    var u = userStorage.getUser();
+    var adminInfo = adminStore.readAdminProfile();
+    var members = adminStore.syncAdminToMembers(memberStore.readMembers(), adminInfo);
+    /* userStorage 补充本人成员的 riskTags/allergies 等扩展字段 */
+    for (var i = 0; i < members.length; i++) {
+      if (members[i].relation === '本人' || members[i].id === 'admin_self') {
+        members[i].smoking = u.smoking;
+        members[i].drinking = u.drinking;
+        members[i].riskTags = u.riskTags;
+        members[i].allergies = u.allergies;
+      }
+    }
+    members = memberStore.saveMembers(members);
+    var reports = reportStore.readReports();
+    var activeId = memberStore.getActiveMemberId(members);
+    var self = this;
+    var canManage = permissions.can('manageMembers');
+
+    var memberCards = members.map(function (item, index) {
+      return buildMemberCard(item, index, activeId, reports, canManage);
     });
-  },
-  onRelationChange(event) {
-    const relationIndex = Number(event.detail.value);
-    const relation = this.data.relationOptions[relationIndex];
-    this.setData({
-      'form.relation': relation,
-      relationIndex
-    });
-  },
-  onGenderChange(event) {
-    const genderIndex = Number(event.detail.value);
-    const gender = this.data.genderOptions[genderIndex];
-    this.setData({
-      'form.gender': gender,
-      genderIndex
-    });
-  },
-  onBirthdayChange(event) {
-    this.setData({
-      'form.birthday': event.detail.value
-    });
-  },
-  resetForm() {
-    this.setData({
-      formMode: 'create',
-      editingId: '',
-      form: {
-        displayName: '',
-        relation: '母亲',
-        gender: '女',
-        birthday: '1970-01-01'
-      },
-      relationIndex: 2,
-      genderIndex: 1
-    });
-  },
-  startEdit(event) {
-    const { id } = event.currentTarget.dataset;
-    const target = this.data.profiles.find((item) => item.id === id);
-    if (!target) return;
 
     this.setData({
-      formMode: 'edit',
-      editingId: id,
-      form: {
-        displayName: target.displayName,
-        relation: target.relation,
-        gender: target.gender,
-        birthday: target.birthday || '1970-01-01'
-      },
-      relationIndex: Math.max(this.data.relationOptions.indexOf(target.relation), 0),
-      genderIndex: Math.max(this.data.genderOptions.indexOf(target.gender), 0)
+      members: members,
+      memberCards: memberCards,
+      reports: reports,
+      hasMembers: members.length > 0,
+      memberCount: members.length,
+      activeMemberId: activeId || ''
+      ,
+      canInvite: permissions.can('inviteCoAdmin'),
+      canManageMembers: canManage
     });
   },
-  submitForm() {
-    const { form, formMode, editingId } = this.data;
-    if (!form.displayName.trim()) {
-      wx.showToast({
-        title: '请先填写姓名',
-        icon: 'none'
-      });
+
+  /* ---- 交互事件 ---- */
+
+  /* 邀请家人 */
+  onInvite: function () {
+    if (!permissions.can('inviteCoAdmin')) return;
+    var token = permissions.createCoAdminInvite();
+    this.setData({ inviteToken: token });
+    wx.showModal({
+      title: '邀请家人协同管理',
+      content: '点击卡片右侧“分享邀请”，家人接受后将获得成员管理、OCR归档和单人报告导出权限。邀请7天内有效。',
+      confirmText: '知道了',
+      showCancel: false
+    });
+  },
+
+  onShareAppMessage: function () {
+    var token = this.data.inviteToken || permissions.createCoAdminInvite();
+    return {
+      title: '邀请你协同管理家庭健康档案',
+      path: '/pages/family/index?familyInvite=' + token
+    };
+  },
+
+  /* 点击成员卡片 → 跳转详情 */
+  onMemberTap: function (event) {
+    var id = event.currentTarget.dataset.id;
+    if (!id) return;
+    memberStore.setActiveMemberId(id);
+    this.setData({ activeMemberId: id });
+    wx.navigateTo({
+      url: '/pages/profile-detail/index?id=' + encodeURIComponent(id),
+      fail: function () {
+        wx.showToast({ title: '成员详情暂不可用', icon: 'none' });
+      }
+    });
+  },
+
+  /* 点击更多按钮 → ActionSheet */
+  onMemberMore: function (event) {
+    var id = event.currentTarget.dataset.id;
+    var name = event.currentTarget.dataset.name || '成员';
+
+    if (!id) {
+      wx.showToast({ title: '成员ID无效', icon: 'none' });
       return;
     }
-
-    this.setData({ saving: true });
-    const action = formMode === 'edit'
-      ? reportService.updateProfile(editingId, {
-          displayName: form.displayName.trim(),
-          relation: form.relation,
-          gender: form.gender,
-          birthday: form.birthday
-        })
-      : reportService.createProfile({
-          profileType: 'family_member',
-          displayName: form.displayName.trim(),
-          relation: form.relation,
-          gender: form.gender,
-          birthday: form.birthday
-        });
-
-    action.then(() => {
-      wx.showToast({
-        title: formMode === 'edit' ? '成员已更新' : '成员已添加',
-        icon: 'success'
-      });
-      this.resetForm();
-      this.loadProfiles();
-    }).catch((error) => {
-      wx.showToast({
-        title: error && error.message ? error.message : '保存失败',
-        icon: 'none'
-      });
-      this.setData({ saving: false });
+    if (!permissions.can('manageMembers')) return;
+    var actions = [{ key: 'edit', text: '编辑成员' }];
+    if (permissions.can('unbindMembers') && String(id) !== adminStore.ADMIN_ID) {
+      actions.push({ key: 'unbind', text: '解除绑定', danger: true });
+    }
+    this.setData({
+      showMemberActions: true,
+      actionMember: { id: id, name: name },
+      memberActions: actions
     });
   },
-  removeProfile(event) {
-    const { id, name } = event.currentTarget.dataset;
-    wx.showModal({
-      title: '删除档案成员',
-      content: `确认删除 ${name} 吗？如该成员已有报告，将阻止删除。`,
-      success: (res) => {
-        if (!res.confirm) return;
 
-        reportService.deleteProfile(id).then(() => {
-          wx.showToast({
-            title: '成员已删除',
-            icon: 'success'
-          });
-          if (id === this.data.activeProfileId) {
-            reportService.setActiveProfileId('p_self');
-          }
-          this.resetForm();
-          this.loadProfiles();
-        }).catch((error) => {
-          wx.showToast({
-            title: error && error.message ? error.message : '删除失败',
-            icon: 'none'
-          });
-        });
+  onCloseMemberActions: function () {
+    this.setData({ showMemberActions: false, actionMember: null });
+  },
+
+  onMemberActionSelect: function (event) {
+    var self = this;
+    var action = event.detail.key;
+    var member = this.data.actionMember;
+    this.onCloseMemberActions();
+    if (!member) return;
+    if (action === 'edit') {
+      wx.navigateTo({ url: '/pages/family/edit/index?id=' + encodeURIComponent(member.id) });
+      return;
+    }
+    if (String(member.id) === adminStore.ADMIN_ID) {
+      wx.showModal({ title: '无法解绑', content: '管理员主账号不可解绑。如需修改信息，请选择「编辑成员」。', showCancel: false });
+      return;
+    }
+    wx.showModal({
+      title: '确认解绑',
+      content: '将移除 ' + member.name + ' 的家庭健康档案，相关报告数据将保留但不再关联。',
+      confirmText: '解绑',
+      confirmColor: '#d9473f',
+      success: function (result) {
+        if (!result.confirm) return;
+        var members = self.data.members.slice();
+        var index = memberStore.findMemberIndex(members, member.id);
+        if (index < 0) return;
+        members.splice(index, 1);
+        memberStore.saveMembers(members);
+        self.loadMembers();
+        wx.showToast({ title: '已解绑', icon: 'success' });
+      }
+    });
+  },
+
+  /* 添加成员 */
+  onAddMember: function () {
+    if (!permissions.can('manageMembers')) return;
+    wx.navigateTo({
+      url: '/pages/family/edit/index',
+      fail: function () {
+        wx.showToast({ title: '新增成员页暂不可用', icon: 'none' });
       }
     });
   }

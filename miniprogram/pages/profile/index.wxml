@@ -1,47 +1,123 @@
-<view class="page">
-  <navigator
-    class="hero-card profile-hero-nav"
-    url="/pages/profile-detail/index"
-    hover-class="profile-nav-hover"
-    hover-stay-time="80"
-  >
-    <view class="profile-hero-top">
-      <view class="profile-hero-copy">
-        <view class="hero-title">我的</view>
-        <view class="muted hero-desc">{{profileSummary.desc}}</view>
-      </view>
-      <view class="profile-hero-avatar">我</view>
+<custom-navbar title="康档管家" />
+<view class="kd-page profile-page">
+  <view class="user-card kd-card" bindtap="goEditProfile" hover-class="kd-hover">
+    <view class="avatar-wrap">
+      <image class="avatar-logo" src="{{userInfo.avatar}}" mode="aspectFill" />
     </view>
-    <view class="profile-hero-footer">
-      <view>
-        <view class="profile-hero-name">{{profileSummary.name}}</view>
-        <view class="muted text-top-gap-sm">{{profileSummary.status}}</view>
-      </view>
-      <view class="arrow-text">></view>
+    <text class="user-name">{{userInfo.name}}</text>
+    <view class="role-row">
+      <text class="role-badge">本人</text>
+      <text class="role-text">{{userInfo.role}}</text>
     </view>
-  </navigator>
+    <text class="edit-link">查看与编辑个人资料 ›</text>
+  </view>
 
-  <view class="section-title page-block-margin">服务与设置</view>
-  <view class="list-gap">
-    <navigator
-      class="profile-card card card-pressable"
-      wx:for="{{menuList}}"
-      wx:key="key"
-      url="{{item.url}}"
-      hover-class="profile-nav-hover"
-      hover-stay-time="80"
-    >
-      <view class="profile-card-main">
-        <view class="profile-card-title-row">
-          <view class="profile-card-title-wrap">
-            <view class="profile-card-icon">{{item.iconText}}</view>
-            <view class="profile-card-title">{{item.title}}</view>
+  <view class="kd-stat-card profile-stat-card">
+    <view class="kd-stat-item" data-type="family" bindtap="onStatTap" hover-class="kd-hover">
+      <text class="stat-symbol stat-symbol-family">家</text>
+      <text class="kd-stat-num">{{stats.family}}</text>
+      <text class="kd-stat-label">守护家人</text>
+    </view>
+    <view class="kd-stat-item" data-type="report" bindtap="onStatTap" hover-class="kd-hover">
+      <text class="stat-symbol stat-symbol-report">档</text>
+      <text class="kd-stat-num">{{stats.report}}</text>
+      <text class="kd-stat-label">历年报告</text>
+    </view>
+    <view class="kd-stat-item" data-type="risk" bindtap="onStatTap" hover-class="kd-hover">
+      <text class="stat-symbol stat-symbol-risk">醒</text>
+      <text class="kd-stat-num">{{stats.risk}}</text>
+      <text class="kd-stat-label">风险提醒</text>
+    </view>
+  </view>
+
+  <view class="kd-gap">
+    <view class="kd-card kd-card-pad member-entry" bindtap="goMemberCenter" hover-class="kd-hover">
+      <view class="kd-between">
+        <view class="kd-flex">
+          <view class="kd-list-icon" style="background:#fff8e8;color:#c47d0e;">会</view>
+          <view class="kd-list-main">
+            <text class="kd-list-title">会员中心</text>
+            <text class="kd-list-desc">{{memberInfo}}</text>
           </view>
-          <view class="profile-card-badge">{{item.badge}}</view>
         </view>
-        <view class="profile-card-desc">{{item.desc}}</view>
+        <text class="kd-arrow">›</text>
       </view>
-      <view class="arrow-text">></view>
-    </navigator>
+    </view>
+  </view>
+
+  <view wx:if="{{isVip}}" class="kd-gap">
+    <view class="kd-card kd-card-pad" bindtap="onCloudSync" hover-class="kd-hover">
+      <view class="kd-between">
+        <view class="kd-flex">
+          <view class="kd-list-icon" style="background:#edf5ff;color:#0f4088;">云</view>
+          <view class="kd-list-main">
+            <text class="kd-list-title">云端数据同步</text>
+            <text class="kd-list-desc">最近同步：{{lastSyncText}}</text>
+          </view>
+        </view>
+        <text class="kd-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <text class="kd-section-title">健康服务</text>
+  <view class="kd-list-card">
+    <view class="kd-list-row" data-url="/pages/reminder-settings/index" data-title="复查与随访" bindtap="onMenuTap" hover-class="kd-hover">
+      <view class="kd-list-icon icon-red">复</view>
+      <view class="kd-list-main">
+        <text class="kd-list-title">复查与随访</text>
+      </view>
+      <text class="kd-arrow">›</text>
+    </view>
+    <view class="kd-divider"></view>
+    <view wx:if="{{canExportReports}}" class="kd-list-row" data-url="/pages/data-export/index" data-title="健康报告导出" bindtap="onMenuTap" hover-class="kd-hover">
+      <view class="kd-list-icon icon-brown">导</view>
+      <view class="kd-list-main">
+        <text class="kd-list-title">健康报告导出</text>
+      </view>
+      <text class="kd-arrow">›</text>
+    </view>
+  </view>
+
+  <text class="kd-section-title">系统设置</text>
+  <view class="kd-list-card">
+    <view class="kd-list-row" data-url="/pages/privacy-security/index" data-title="隐私与安全" bindtap="onMenuTap" hover-class="kd-hover">
+      <view class="kd-list-icon icon-yellow">锁</view>
+      <view class="kd-list-main">
+        <text class="kd-list-title">隐私与安全</text>
+      </view>
+      <text class="kd-arrow">›</text>
+    </view>
+    <view class="kd-divider"></view>
+    <view class="kd-list-row" data-url="/pages/help-feedback/index" data-title="帮助与反馈" bindtap="onMenuTap" hover-class="kd-hover">
+      <view class="kd-list-icon icon-gray">问</view>
+      <view class="kd-list-main">
+        <text class="kd-list-title">帮助与反馈</text>
+      </view>
+      <text class="kd-arrow">›</text>
+    </view>
+    <view class="kd-divider"></view>
+    <view class="kd-list-row" data-url="/pages/about-us/index" data-title="关于康档" bindtap="onMenuTap" hover-class="kd-hover">
+      <view class="kd-list-icon icon-blue">康</view>
+      <view class="kd-list-main">
+        <text class="kd-list-title">关于康档</text>
+      </view>
+      <text class="kd-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="kd-gap">
+    <view class="kd-card kd-card-pad" bindtap="goEnterprise" hover-class="kd-hover">
+      <view class="kd-between">
+        <view class="kd-flex">
+          <view class="kd-list-icon" style="background:#f0edff;color:#6b3fa0;">企</view>
+          <view class="kd-list-main">
+            <text class="kd-list-title">企业团队管理</text>
+            <text class="kd-list-desc">多人家庭/企业批量档案管理</text>
+          </view>
+        </view>
+        <text class="kd-arrow">›</text>
+      </view>
+    </view>
   </view>
 </view>

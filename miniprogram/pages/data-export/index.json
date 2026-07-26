@@ -1,3 +1,7 @@
 {
-  "usingComponents": {}
+  "usingComponents": {
+    "member-picker": "/components/member-picker/member-picker",
+    "upgrade-modal": "/components/upgrade-modal/upgrade-modal"
+  },
+  "navigationBarTitleText": "数据导出"
 }

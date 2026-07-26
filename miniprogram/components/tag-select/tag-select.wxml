@@ -1,0 +1,11 @@
+<view class="tag-select-wrap">
+  <view
+    wx:for="{{tags}}"
+    wx:key="name"
+    class="tag-chip {{item.selected ? 'tag-chip-active' : ''}}"
+    data-name="{{item.name}}"
+    bindtap="onToggle"
+    hover-class="tag-chip-press"
+  >{{item.name}}</view>
+  <view wx:if="{{showAddBtn}}" class="tag-chip tag-chip-dashed" bindtap="onAddCustom" hover-class="tag-chip-press">{{addText}}</view>
+</view>

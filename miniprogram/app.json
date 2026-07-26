@@ -2,15 +2,16 @@
   "pages": [
     "pages/index/index",
     "pages/reports/index",
-    "pages/upload/index",
-    "pages/ocr-review/index",
-    "pages/report-detail/index",
-    "pages/analysis/index",
-    "pages/trend/index",
     "pages/family/index",
     "pages/profile/index",
-    "pages/profile-detail/index",
+    "pages/upload/index",
     "pages/reminder-settings/index",
+    "pages/family/add/index",
+    "pages/family/edit/index",
+    "pages/profile/edit/index",
+    "pages/profile-detail/index",
+    "pages/report-detail/index",
+    "pages/trend/index",
     "pages/data-export/index",
     "pages/privacy-security/index",
     "pages/privacy-isolation/index",
@@ -18,36 +19,50 @@
     "pages/privacy-logout/index",
     "pages/privacy-policy/index",
     "pages/help-feedback/index",
-    "pages/about-us/index"
+    "pages/about-us/index",
+    "pages/member/index",
+    "pages/member/pay/index",
+    "pages/member/invite/index"
   ],
   "window": {
+    "backgroundColor": "#f5f7fc",
     "navigationBarTitleText": "康档管家",
-    "navigationBarBackgroundColor": "#F7F4EC",
-    "navigationBarTextStyle": "black",
-    "backgroundColor": "#F4EFE6",
+    "navigationBarBackgroundColor": "#0f4088",
+    "navigationBarTextStyle": "white",
     "backgroundTextStyle": "dark"
   },
+  "usingComponents": {
+    "custom-navbar": "/components/custom-navbar/custom-navbar"
+  },
   "tabBar": {
-    "color": "#7E7464",
-    "selectedColor": "#1E5B4F",
-    "backgroundColor": "#FFFDF9",
-    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "color": "#6f8499",
+    "selectedColor": "#0f4088",
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "首页"
+        "text": "首页",
+        "iconPath": "assets/tabbar/tab-home.png",
+        "selectedIconPath": "assets/tabbar/tab-home-active.png"
       },
       {
         "pagePath": "pages/reports/index",
-        "text": "报告"
+        "text": "报告归档",
+        "iconPath": "assets/tabbar/tab-reports.png",
+        "selectedIconPath": "assets/tabbar/tab-reports-active.png"
       },
       {
         "pagePath": "pages/family/index",
-        "text": "家庭"
+        "text": "家庭档案",
+        "iconPath": "assets/tabbar/tab-family-logo.png",
+        "selectedIconPath": "assets/tabbar/tab-family-logo-active.png"
       },
       {
         "pagePath": "pages/profile/index",
-        "text": "我的"
+        "text": "我的设置",
+        "iconPath": "assets/tabbar/tab-profile.png",
+        "selectedIconPath": "assets/tabbar/tab-profile-active.png"
       }
     ]
   },

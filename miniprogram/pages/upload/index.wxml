@@ -1,93 +1,94 @@
-<view class="page">
-  <view class="card empty" wx:if="{{pageLoading}}">加载中...</view>
-  <state-panel
-    wx:elif="{{error}}"
-    iconText="NW"
-    title="上传页加载失败"
-    desc="{{error}}"
-    actionText="重新加载"
-    bind:action="loadProfiles"
-  />
-  <block wx:else>
-  <view class="hero-card">
-    <view class="hero-title">上传体检报告</view>
-    <view class="muted hero-desc">上传图片或 PDF 后进入 OCR 校对流程，生成结构化指标与健康分析基础数据。</view>
+<custom-navbar title="康档管家" showBack="{{true}}" />
+<view class="kd-page kd-page-form upload-page">
+  <view wx:if="{{!canUseOcr}}" class="kd-empty">
+    <text class="kd-empty-title">当前账号无归档权限</text>
+    <text class="kd-empty-desc">OCR 识别与报告归档仅对主管理员和协同管理员开放。</text>
   </view>
+  <block wx:else>
+  <view class="upload-head">
+    <image class="upload-logo" src="/assets/logo.png" mode="aspectFill" />
+    <view class="upload-head-copy">
+      <text class="kd-title">上传识别报告</text>
+      <text class="kd-subtitle">本地OCR识别体检单，数据仅保存在本机</text>
+    </view>
+  </view>
+  <view class="kd-secondary-btn kd-gap" bindtap="onBatchOcr" hover-class="kd-hover">批量选择体检单识别</view>
 
-  <view class="section-title page-block-margin">基础信息</view>
-  <view class="card upload-form-card">
-    <view class="form-row">
-      <view class="form-label">所属档案对象</view>
-      <picker range="{{profiles}}" range-key="displayName" value="{{profileIndex}}" bindchange="onProfileChange">
-        <view class="picker-field">{{form.profileName}}</view>
+  <view class="kd-form-card kd-gap">
+    <view class="kd-field">
+      <text class="kd-label">绑定成员</text>
+      <view class="kd-picker" bindtap="onChooseMember" hover-class="kd-hover">
+        <text class="kd-picker-text">{{form.memberName}}</text>
+        <text class="kd-arrow">›</text>
+      </view>
+    </view>
+    <view class="kd-field">
+      <text class="kd-label">体检日期</text>
+      <picker mode="date" value="{{form.checkDate}}" bindchange="onDateChange">
+        <view class="kd-picker">
+          <text class="kd-picker-text">{{form.checkDate}}</text>
+          <text class="kd-arrow">›</text>
+        </view>
       </picker>
     </view>
-
-    <view class="form-grid">
-      <view class="form-row">
-        <view class="form-label">体检日期</view>
-        <picker mode="date" value="{{form.checkDate}}" bindchange="onDateChange">
-          <view class="picker-field">{{form.checkDate}}</view>
-        </picker>
-      </view>
-
-      <view class="form-row">
-        <view class="form-label">标签</view>
-        <input class="form-input" value="{{form.tags}}" data-field="tags" bindinput="onInput" />
-      </view>
-    </view>
-
-    <view class="form-row">
-      <view class="form-label">体检机构</view>
-      <input class="form-input" placeholder="请输入体检机构" value="{{form.hospital}}" data-field="hospital" bindinput="onInput" />
-    </view>
-
-    <view class="form-row">
-      <view class="form-label">备注</view>
-      <textarea class="form-textarea" placeholder="可记录空腹、复查等备注" value="{{form.remark}}" data-field="remark" bindinput="onInput" />
+    <view class="kd-field">
+      <text class="kd-label">体检机构</text>
+      <input class="kd-input" placeholder="请输入体检机构" value="{{form.hospital}}" data-field="hospital" bindinput="onInput" />
     </view>
   </view>
 
-  <view class="section-title page-block-margin">原件上传</view>
-  <view class="grid-2">
-    <view class="card upload-action-card card-pressable" bindtap="chooseImage" hover-class="pressable-hover" hover-stay-time="80">
-      <view class="upload-action-icon">IM</view>
-      <view class="card-title text-top-gap-md">选择图片</view>
-      <view class="muted text-top-gap-sm">拍照、相册、多图上传</view>
+  <view class="ocr-card kd-card kd-gap" bindtap="onChooseImage" hover-class="kd-hover">
+    <view class="ocr-card-main">
+      <text class="ocr-title">{{displayFileName}}</text>
+      <text class="ocr-desc">支持图片识别。模型加载失败时可直接手动录入指标。</text>
     </view>
-    <view class="card upload-action-card card-pressable" bindtap="choosePdf" hover-class="pressable-hover" hover-stay-time="80">
-      <view class="upload-action-icon">PDF</view>
-      <view class="card-title text-top-gap-md">选择 PDF</view>
-      <view class="muted text-top-gap-sm">体检中心导出的原始文件</view>
-    </view>
+    <view class="ocr-action">{{ocrActionText}}</view>
   </view>
 
-  <view class="section-title page-block-margin">OCR 识别</view>
-  <view class="card">
-    <view class="ocr-flow-head">
-      <view>
-        <view class="card-title">识别与校对流程</view>
-        <view class="muted text-top-gap-sm">上传后自动提取基础信息与指标，再进入校对确认。</view>
-      </view>
-      <view class="tag risk-low">建议校对</view>
-    </view>
-    <button class="btn-primary button-top-gap upload-main-btn" bindtap="recognize" loading="{{loading}}">开始识别</button>
+  <view class="ocr-status kd-gap">
+    <view class="status-dot {{ocrStatusClass}}"></view>
+    <text class="ocr-status-text">{{ocrMessage}}</text>
+  </view>
 
-    <view wx:if="{{recognized}}" class="ocr-preview">
-      <view class="card-title">识别预览</view>
-      <view wx:for="{{previewIndicators}}" wx:key="name" class="row ocr-preview-row">
-        <view>
-          <view>{{item.name}}</view>
-          <view class="muted">{{item.confidence}} 置信度</view>
+  <view wx:if="{{showLoading}}" class="loading-card kd-card">
+    <text class="loading-title">{{loadingTitle}}</text>
+    <text class="loading-desc">无需后端API，不产生云端调用费用。</text>
+  </view>
+
+  <view wx:if="{{hasIndicators}}" class="result-section">
+    <view class="kd-between result-head">
+      <text class="kd-section-title result-title">识别结果</text>
+      <text class="result-count">共 {{indicatorCount}} 项</text>
+    </view>
+    <view class="indicator-list">
+      <view wx:for="{{indicatorRows}}" wx:key="id" class="indicator-row kd-card" data-index="{{index}}" bindlongpress="onRemoveIndicator">
+        <view class="indicator-main">
+          <text class="indicator-name">{{item.name}}</text>
+          <text class="indicator-meta">{{item.rangeText}}</text>
         </view>
-        <view>{{item.value}} {{item.unit}}</view>
+        <view class="indicator-value-wrap">
+          <text class="indicator-value">{{item.valueText}}</text>
+          <text class="{{item.statusClass}}">{{item.statusText}}</text>
+        </view>
       </view>
     </view>
   </view>
 
-  <view class="upload-footer-actions page-block-margin">
-    <button class="btn-secondary grow" bindtap="saveDraft">保存草稿</button>
-    <button class="btn-primary grow" bindtap="recognize" loading="{{loading}}">继续 OCR</button>
+  <view wx:if="{{showManual}}" class="manual-card kd-card kd-gap">
+    <text class="manual-title">手动录入指标</text>
+    <text class="manual-desc">当图片不清晰或模型未就绪时，可先录入关键异常指标。</text>
+    <view class="manual-grid">
+      <input class="manual-input" placeholder="指标名" value="{{manualForm.name}}" data-field="name" bindinput="onManualInput" />
+      <input class="manual-input" placeholder="数值" value="{{manualForm.value}}" data-field="value" bindinput="onManualInput" />
+      <input class="manual-input" placeholder="单位" value="{{manualForm.unit}}" data-field="unit" bindinput="onManualInput" />
+      <input class="manual-input" placeholder="参考区间" value="{{manualForm.range}}" data-field="range" bindinput="onManualInput" />
+    </view>
+    <view class="kd-secondary-btn manual-btn" bindtap="onAddManualIndicator" hover-class="kd-hover">添加指标</view>
+  </view>
+
+  <view class="kd-bottom-bar">
+    <view class="kd-secondary-btn bottom-btn" bindtap="onChooseImage" hover-class="kd-hover">重新选择</view>
+    <view class="kd-primary-btn bottom-btn" bindtap="onSubmit" hover-class="kd-hover">{{submitText}}</view>
   </view>
   </block>
 </view>

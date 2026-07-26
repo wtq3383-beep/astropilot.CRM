@@ -1,3 +1,10 @@
 {
-  "navigationBarTitleText": "家庭档案"
+  "usingComponents": {
+    "action-modal": "/components/action-modal/index"
+  },
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "家庭档案",
+  "navigationBarBackgroundColor": "#0f4088",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true
 }

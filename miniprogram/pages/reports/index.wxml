@@ -1,55 +1,59 @@
-<view class="page">
-  <view class="card empty" wx:if="{{loading}}">加载中...</view>
-  <state-panel
-    wx:elif="{{error}}"
-    iconText="NW"
-    title="报告加载失败"
-    desc="{{error}}"
-    actionText="重新加载"
-    bind:action="onShow"
-  />
-  <block wx:else>
-  <view class="hero-card">
-    <view class="hero-title">{{profileName}}的体检报告</view>
-    <view class="muted hero-desc">支持按年份管理、查看 OCR 校对状态与风险摘要</view>
-    <button class="btn-primary button-top-gap" size="mini" bindtap="goUpload">新增报告</button>
+<custom-navbar title="康档管家" />
+<view class="kd-page">
+  <view class="kd-between">
+    <view>
+      <text class="kd-title">报告归档</text>
+      <text class="kd-subtitle">按成员、年份和风险状态管理报告</text>
+    </view>
+    <view wx:if="{{canUseOcr}}" class="upload-btn" bindtap="goUpload" hover-class="kd-hover">识别上传</view>
   </view>
 
-  <view class="section-title page-block-margin">报告列表</view>
-  <view class="list-gap" wx:if="{{reports.length}}">
-    <view class="card report-card card-pressable" wx:for="{{reports}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail" hover-class="report-card-hover" hover-stay-time="80">
-      <view class="row report-head">
-        <view>
-          <view class="card-title">{{item.year}} · {{item.hospital}}</view>
-          <view class="muted card-subtitle">{{item.checkDate}}</view>
+  <view class="kd-stat-card kd-gap">
+    <view class="kd-stat-item">
+      <text class="kd-stat-num">{{stats.total}}</text>
+      <text class="kd-stat-label">归档报告</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="kd-stat-item">
+      <text class="kd-stat-num">{{stats.risk}}</text>
+      <text class="kd-stat-label">异常报告</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="kd-stat-item">
+      <text class="kd-stat-num">{{stats.normal}}</text>
+      <text class="kd-stat-label">正常报告</text>
+    </view>
+  </view>
+
+  <view class="filter-row">
+    <view class="kd-tag {{activeFilter === 'all' ? 'kd-tag-active' : ''}}" data-filter="all" bindtap="onFilterTap">全部</view>
+    <view class="kd-tag {{activeFilter === 'member' ? 'kd-tag-active' : ''}}" data-filter="member" bindtap="onFilterTap">按成员</view>
+    <view class="kd-tag {{activeFilter === 'year' ? 'kd-tag-active' : ''}}" data-filter="year" bindtap="onFilterTap">按年份</view>
+    <view class="kd-tag {{activeFilter === 'risk' ? 'kd-tag-active' : ''}}" data-filter="risk" bindtap="onFilterTap">有异常</view>
+  </view>
+
+  <view wx:if="{{!hasReports}}" class="kd-empty kd-gap">
+    <text class="kd-empty-title">暂无体检报告</text>
+    <text class="kd-empty-desc">上传第一份报告后，可按家庭成员建立长期健康档案，并追踪异常指标变化。</text>
+    <view class="empty-actions">
+      <view wx:if="{{canUseOcr}}" class="kd-primary-btn empty-action" bindtap="goUpload" hover-class="kd-hover">上传报告</view>
+      <view class="kd-secondary-btn empty-action" bindtap="goFamily" hover-class="kd-hover">完善家庭档案</view>
+    </view>
+  </view>
+
+  <view wx:else class="report-list">
+    <view wx:for="{{reports}}" wx:key="id" class="report-card kd-card kd-card-pad" data-id="{{item.id}}" bindtap="openDetail" hover-class="kd-hover">
+      <view class="kd-between">
+        <view class="report-main">
+          <text class="report-title">{{item.hospital}}</text>
+          <text class="report-desc">{{item.memberName}} · {{item.checkDate}}</text>
         </view>
-        <view class="tag risk-pill {{item.riskLevel === 'high' ? 'risk-high' : item.riskLevel === 'medium' ? 'risk-medium' : 'risk-low'}}">
-          {{item.riskLevel === 'high' ? '高风险' : item.riskLevel === 'medium' ? '中风险' : '低风险'}}
-        </view>
+        <text class="{{item.statusClass}}">{{item.riskText}}</text>
       </view>
-      <view class="report-summary">{{item.summary}}</view>
-      <view class="chip-row report-chip-row">
-        <block wx:for="{{item.tags}}" wx:key="*this">
-          <text wx:if="{{item === 'OCR已校对'}}" class="status-chip status-success">{{item}}</text>
-          <text wx:elif="{{item === '复查'}}" class="status-chip status-warning">{{item}}</text>
-          <text wx:elif="{{item === '年度体检'}}" class="status-chip status-info">{{item}}</text>
-          <text wx:else class="status-chip status-neutral">{{item}}</text>
-        </block>
-      </view>
-      <view class="split-line"></view>
-      <view class="row report-foot">
-        <text class="muted">异常 {{item.abnormalCount}} 项</text>
-        <text class="muted">改善 {{item.betterCount}} 项</text>
+      <view class="report-foot">
+        <text class="report-count">指标 {{item.indicatorCount}} 项 · 异常 {{item.abnormalCount}} 项</text>
+        <text class="report-link">查看详情 ›</text>
       </view>
     </view>
   </view>
-  <state-panel
-    wx:else
-    iconText="RP"
-    title="还没有体检报告"
-    desc="先上传第一份报告，后续才能进行 OCR 校对、趋势分析和年度健康总结。"
-    actionText="立即上传"
-    bind:action="goUpload"
-  />
-  </block>
 </view>

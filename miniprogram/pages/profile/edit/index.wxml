@@ -1,0 +1,117 @@
+<view class="kd-page kd-page-form edit-page">
+  <!-- ====== 模块1：基础信息 ====== -->
+  <view class="kd-form-card">
+    <text class="card-title">基础信息</text>
+
+    <view class="basic-row">
+      <view class="avatar-box" bindtap="onAvatarTap">
+        <image wx:if="{{form.avatar}}" class="avatar-img" src="{{form.avatar}}" mode="aspectFill" />
+        <text wx:else class="avatar-placeholder">📷</text>
+        <view class="avatar-plus">+</view>
+      </view>
+      <input
+        class="kd-input name-input"
+        placeholder="请输入姓名"
+        placeholder-class="placeholder"
+        value="{{form.name}}"
+        data-field="name"
+        bindinput="onInput"
+        maxlength="20"
+      />
+    </view>
+
+    <view class="form-grid">
+      <!-- 亲属关系 — 固定只读 -->
+      <view class="kd-field">
+        <text class="kd-label">亲属关系</text>
+        <view class="kd-picker picker-disabled">
+          <text class="kd-picker-text">本人</text>
+        </view>
+      </view>
+      <view class="kd-field">
+        <text class="kd-label">性别</text>
+        <picker range="{{genderOptions}}" value="{{genderIndex}}" bindchange="onGenderChange">
+          <view class="kd-picker">
+            <text class="kd-picker-text">{{form.gender}}</text>
+            <text class="picker-drop">▼</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="kd-field">
+      <text class="kd-label">出生日期</text>
+      <picker mode="date" value="{{form.birthday}}" bindchange="onBirthdayChange">
+        <view class="kd-picker">
+          <text class="kd-picker-text">{{form.birthday || '请选择出生日期'}}</text>
+          <text class="picker-drop">▼</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- ====== 模块2：健康习惯 ====== -->
+  <view class="kd-form-card kd-gap">
+    <text class="card-title">健康习惯</text>
+    <view class="form-grid">
+      <view class="kd-field">
+        <text class="kd-label">吸烟习惯</text>
+        <picker range="{{smokingLabels}}" value="{{smokingIndex}}" bindchange="onSmokingChange">
+          <view class="kd-picker">
+            <text class="kd-picker-text">{{smokingLabels[smokingIndex]}}</text>
+            <text class="picker-drop">▼</text>
+          </view>
+        </picker>
+      </view>
+      <view class="kd-field">
+        <text class="kd-label">饮酒习惯</text>
+        <picker range="{{drinkingLabels}}" value="{{drinkingIndex}}" bindchange="onDrinkingChange">
+          <view class="kd-picker">
+            <text class="kd-picker-text">{{drinkingLabels[drinkingIndex]}}</text>
+            <text class="picker-drop">▼</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- ====== 模块3：既往病史 ====== -->
+  <view class="kd-form-card kd-gap">
+    <view class="section-head">
+      <text class="card-title">既往病史</text>
+      <view class="selected-count">已选{{historySelectedCount}}项</view>
+    </view>
+    <view class="tag-area">
+      <tag-select
+        tags="{{historyTags}}"
+        showAddBtn="{{true}}"
+        addText="+ 更多病史"
+        bind:toggle="onToggleHistory"
+        bind:addcustom="onAddCustomHistory"
+      />
+    </view>
+  </view>
+
+  <!-- ====== 模块4：过敏源 ====== -->
+  <view class="kd-form-card kd-gap allergy-card">
+    <view class="section-head">
+      <text class="card-title">过敏源</text>
+      <view class="selected-count">已选{{allergySelectedCount}}项</view>
+    </view>
+    <view class="tag-area">
+      <tag-select
+        tags="{{allergyTags}}"
+        showAddBtn="{{true}}"
+        addText="+ 更多过敏源"
+        bind:toggle="onToggleAllergy"
+        bind:addcustom="onAddCustomAllergy"
+      />
+    </view>
+  </view>
+
+  <!-- ====== 底部操作栏 ====== -->
+  <view class="kd-bottom-bar">
+    <view class="kd-secondary-btn" bindtap="onReset" hover-class="kd-hover">重置</view>
+    <view class="kd-primary-btn" bindtap="onSave" hover-class="kd-hover">确认保存</view>
+  </view>
+</view>

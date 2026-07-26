@@ -1,6 +1,7 @@
 {
+  "navigationStyle": "custom",
   "navigationBarTitleText": "上传报告",
-  "usingComponents": {
-    "state-panel": "/components/state-panel/index"
-  }
+  "navigationBarBackgroundColor": "#0f4088",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true
 }

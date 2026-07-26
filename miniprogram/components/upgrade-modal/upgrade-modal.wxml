@@ -1,0 +1,31 @@
+<view wx:if="{{visible}}" class="modal-overlay" bindtap="onClose">
+  <view class="modal-card" catchtap="noop">
+    <view class="modal-head">
+      <text class="modal-icon">🔒</text>
+      <text class="modal-title">{{title}}</text>
+      <text class="modal-close" bindtap="onClose">✕</text>
+    </view>
+
+    <text class="modal-desc">{{desc}}</text>
+
+    <view class="modal-plans">
+      <view class="modal-plan" wx:for="{{plans}}" wx:key="id">
+        <view class="modal-plan-top">
+          <text class="modal-plan-name">{{item.name}}</text>
+          <view class="modal-plan-price-row">
+            <text class="modal-plan-price">¥{{item.price}}</text>
+            <text class="modal-plan-unit">/{{item.unit}}</text>
+          </view>
+        </view>
+        <view class="modal-plan-features">
+          <text wx:for="{{item.features}}" wx:for-item="f" wx:key="*this" class="modal-plan-feature">✓ {{f}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="modal-actions">
+      <view class="modal-btn-cancel" bindtap="onClose">暂不升级</view>
+      <view class="modal-btn-upgrade" bindtap="onUpgrade">立即升级</view>
+    </view>
+  </view>
+</view>
